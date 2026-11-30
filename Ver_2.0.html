@@ -1553,6 +1553,15 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-band p { font: 800 22px/1.5 var(--font-sans); letter-spacing: -0.4px; color: var(--text-100); }
 .v2-band p em { font-style: normal; color: #ff7a45; }
 .v2-band .cta-pill { min-height: 56px; font-size: 18px; }
+/* [Ver.2 · 11.30] 2027 DP 월드투어 팀 컵 카드: 두 대회 카드 아래 전체 너비, 3단(팀 구성 · 경기방식 · 관전 포인트) */
+.v2-tc-card { grid-column: 1 / -1; }
+.v2-tc-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: var(--space-3); align-items: stretch; }
+.v2-tc-teams { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.v2-tc-nat { padding: 12px 14px; font: 400 15px/1.55 var(--font-sans); color: var(--text-250); word-break: keep-all; }
+.v2-tc-cap { margin-top: 2px; font: 400 14px/1.5 var(--font-sans); color: var(--text-300); word-break: keep-all; text-wrap: pretty; }
+/* 팀 컵 일정(1.15~17)은 날짜가 길어, 데스크톱에서 날짜 칸 너비를 통일해 대회명 시작 위치를 맞춤 */
+@media (min-width: 768px) { .v2-tc-card .v2-grules li { grid-template-columns: 96px minmax(0, 1fr); } .v2-sched .d { flex: 0 0 200px; } }
+@media (max-width: 1023px) { .v2-tc-body { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 유의사항 (접기) ---------- */
 .v2-notice { border-radius: 14px; background: #141414; border: 1px solid #262626; }
@@ -1821,7 +1830,7 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: var(--space-6) 36px; margin-top: 40px; padding: 28px 32px; border-radius: 16px; background: #121212; border: 1px solid #2a2a2a; }
 .v2-two .tx h3 { font: 800 22px/1.4 var(--font-sans); letter-spacing: -0.4px; color: #fff; }
 .v2-two .tx h3 em { font-style: normal; color: #ff7a45; }
-.v2-two .tx > p:last-child { margin-top: var(--space-2); font: 400 16px/1.65 var(--font-sans); color: var(--text-200); }
+.v2-two .tx > p:not(.v2-team-tag):not(.prize-rule) { margin-top: var(--space-2); font: 400 16px/1.65 var(--font-sans); color: var(--text-200); }
 .v2-two .dia { display: flex; align-items: center; gap: var(--space-2); list-style: none; }
 .v2-two .dia li:not(.plus) { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: 12px; background: #0b0b0b; border: 1px solid #262626; }
 .v2-two .dia .k { font: 800 12px/1 var(--font-sans); letter-spacing: 1px; color: var(--text-300); }
@@ -1841,7 +1850,13 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
   .v2-two .dia { flex-direction: column; align-items: stretch; }
   .v2-two .plus { text-align: center; }
 }
-</style>
+/* [Ver.2 · 11.30] 확정 정책: 중복 당첨 불가 · 대표 탈퇴 시 팀 해체 */
+.v2-teams-h .prize-rule, .v2-two .prize-rule { margin-top: 6px; font: 400 14px/1.55 var(--font-sans); color: var(--text-300); }
+.v2-teams-h .prize-rule::before, .v2-two .prize-rule::before { content: "※ "; }
+.v2-team-tag.is-off { background: transparent; color: var(--text-300); box-shadow: inset 0 0 0 1px var(--line-400); }
+.v2-team.is-dissolved { border-style: dashed; }
+.v2-team.is-dissolved .v2-slots { opacity: .35; filter: grayscale(1); }
+.v2-team.is-dissolved .v2-team-msg { color: var(--text-200); }</style>
 </head>
 <body>
 <div class="demo-bar" role="note"><span class="ver">Ver.2</span>기획 검토용 DEMO<span class="more"> · 실제 서비스가 아님</span><label class="ph-sel"><span class="pl">화면 단계</span><select id="phaseSel" onchange="setPhase(this.value)"></select></label></div>
@@ -1876,6 +1891,7 @@ function codeState(c){
   const u = byCode(v);
   if (!u) return { state: 'invalid', user: null };
   if (u.codeExpired) return { state: 'expired', user: u };
+  if (u.withdrawn || u.dissolved) return { state: 'dissolved', user: u }; /* 대표·팀원 탈퇴 → 팀 해체, 재응모 불가 */
   if (phase() === 'end') return { state: 'ended', user: u };
   if (invitees(u).length >= MAX_INVITES) return { state: 'closed', user: u };
   return { state: 'valid', user: u };
@@ -2155,15 +2171,16 @@ const ART = {
 };
 /* =========================================================
    Ver.2 이벤트 메인 (#/) - 이벤트가 먼저, 대회는 뒤에
-   회의(11.26) 반영: 이벤트명·내용·CTA 먼저 / 1.17까지 운영 / 12.22 대회 종료 후 형태
+   회의(11.26) 반영: 이벤트명·내용·CTA 먼저 / 1.18까지 운영(11.30 확정, 기존 1.17에서 변경) / 12.22 대회 종료 후 형태
    ========================================================= */
-const EV_START = new Date(2026, 11, 14), EV_END = new Date(2027, 0, 17);
+const EV_START = new Date(2026, 11, 14), EV_END = new Date(2027, 0, 18);
 /* 화면 단계(데모): 실제 서비스에서는 날짜로 자동 전환 */
-const PHASES = [['pre', '대회 전 (12.14~16)'], ['gcg', '게임스 LIVE (12.17)'], ['pnc', 'PNC LIVE (12.21)'], ['post', '대회 종료 후 (12.22~1.17)'], ['end', '이벤트 종료 (1.18~)']];
+const PHASES = [['pre', '대회 전 (12.14~16)'], ['gcg', '게임스 LIVE (12.17)'], ['pnc', 'PNC LIVE (12.21)'], ['post', '대회 종료 후 (12.22~1.18)'], ['end', '이벤트 종료 (1.19~)']];
 function phase(){ const q = parse().q.phase; return PHASES.some(([v]) => v === q) ? q : (PHASES.some(([v]) => v === db.phase) ? db.phase : 'pre'); }
 function setPhase(v){ db.phase = v; save(); closeModal(); su = null; go(parse().path); toast(`화면 단계: ${PHASES.find(p => p[0] === v)[1]}`); }
-/* 대회별 중계 버튼 상태 [게임스, PNC]: pre 알림 신청 · live 라이브 · end 하이라이트/다시보기 */
-const GAME_ST = { pre: ['pre', 'pre'], gcg: ['live', 'pre'], pnc: ['end', 'live'], post: ['end', 'end'], end: ['end', 'end'] };
+/* 대회별 중계 버튼 상태 [게임스, PNC, 팀 컵]: pre 알림 신청 · live 라이브 · end 하이라이트/다시보기
+   팀 컵(1.15~17)은 별도 단계가 없어 이벤트 종료(1.19~) 전까지는 알림 신청, 종료 후에는 다시보기 */
+const GAME_ST = { pre: ['pre', 'pre', 'pre'], gcg: ['live', 'pre', 'pre'], pnc: ['end', 'live', 'pre'], post: ['end', 'end', 'pre'], end: ['end', 'end', 'end'] };
 const inviteLink = code => `${location.href.split('#')[0]}#/signup?ref=${code}`;
 
 /* 내 팀 현황: 채워진 인원(빈 자리 수)마다 다른 안내 */
@@ -2171,7 +2188,7 @@ const TEAM_MSG = [
   ['로그인하고 친구를 초대해 보세요', '계정이 없다면 회원가입 후 바로 시작할 수 있어요.'],
   ['나와 함께 라운드할 친구 3명을 초대해 보세요!', '초대 링크로 친구가 신규 가입하면 빈 자리가 하나씩 채워집니다.'],
   ['친구 2명만 더 모이면 우리 팀 완성!', '먼저 가입한 친구는 추가 경품에 이미 자동 응모되었어요.'],
-  ['단 한 명! 라운드권 응모까지 한 걸음 남았어요.', '마지막 자리가 채워지면 팀원 모두의 추가 경품 당첨 확률이 올라갑니다.'],
+  ['단 한 명! 라운드권 응모까지 한 걸음 남았어요.', '마지막 자리가 채워지면 팀원 모두의 추가 경품 당첨 확률이 2배가 됩니다.'],
   ['팀 완성! 4인 라운드권에 자동 응모되었습니다.', '초대코드는 마감되었습니다. 당첨자 발표를 기다려 주세요.']
 ];
 const teamCount = u => u ? Math.min(invitees(u).length + 1, TEAM_SIZE) : 0;
@@ -2179,7 +2196,13 @@ const teamCount = u => u ? Math.min(invitees(u).length + 1, TEAM_SIZE) : 0;
 /* 최대 2개 팀: ① 내가 대표인 팀(내 초대코드) ② 친구의 초대로 가입하며 합류한 팀 */
 const MAX_TEAMS = 2;
 const joinedTeam = u => (u && u.referredBy) ? byCode(u.referredBy) : null;
-const teamTotal = u => u ? 1 + (joinedTeam(u) ? 1 : 0) : 0;
+/* 참여 중인 팀 수: 대표가 탈퇴해 해체된 팀은 세지 않습니다. */
+/* 팀 해체(11.30 확정): 대표가 탈퇴(withdrawn)하거나 팀원이 탈퇴(dissolved)하면 그 팀은 해체 · 라운드권 응모 취소 · 재응모 불가
+   (남은 사람의 추가 경품 응모는 유지, 해체된 팀의 팀원이 자기 초대코드로 새 팀을 만드는 것은 허용) */
+const isDissolved = L => !!(L && (L.withdrawn || L.dissolved));
+const teamTotal = u => u ? (u.dissolved ? 0 : 1) + ((joinedTeam(u) && !isDissolved(joinedTeam(u))) ? 1 : 0) : 0;
+/* 확정 정책(11.30): 경품 중복 당첨 불가 · 두 팀 라운드권 중복 당첨 불가 · 대표 탈퇴 시 팀 해체 */
+const PRIZE_RULE = '경품은 1인 1개만 받을 수 있어요(라운드권과 개별 경품 중복 당첨 불가). 내가 속한 두 팀이 함께 라운드권에 당첨되지는 않습니다.';
 const TWO_TEAM_COPY = '친구의 초대로 가입했다면, 나만의 초대코드를 만들어 친구 3명과 새 팀을 꾸릴 수 있어요. 1인 최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.';
 /* 팀 4칸: 대표 + 친구 3. opts.mine = 내가 대표인 팀, opts.meId = 나를 강조 */
 function slotsHTML(leader, members, opts = {}){
@@ -2191,13 +2214,23 @@ function slotsHTML(leader, members, opts = {}){
     }
     const f = members[i - 1];
     if (f){ const isMe = f.id === opts.meId; return `<li class="on ${isMe ? 'me' : ''}"><span class="sng-check-box" aria-hidden="true"></span><b>${esc(maskName(f.name))}${isMe ? '(나)' : ''}</b><small>가입 완료</small></li>`; }
-    return `<li><span class="ic" aria-hidden="true">${i}</span><b>친구 ${i}</b><small>${opts.mine && leader && i === members.length + 1 ? '다음 초대 자리' : '빈 자리'}</small></li>`;
+    return `<li><span class="ic" aria-hidden="true">${i}</span><b>친구 ${i}</b><small>${opts.mine && leader && !isDissolved(leader) && i === members.length + 1 ? '다음 초대 자리' : '빈 자리'}</small></li>`;
   }).join('');
 }
 /* 초대받아 합류한 팀 카드 (메인 · 마이 공용) */
 function joinedTeamCard(u){
   const L = joinedTeam(u); if (!L) return '';
   const mem = invitees(L), cnt = Math.min(mem.length + 1, TEAM_SIZE);
+  /* 대표·팀원 탈퇴 → 팀 해체(11.30 확정): 이 팀의 라운드권 응모만 취소, 남은 사람의 추가 경품 응모는 유지 */
+  if (isDissolved(L)) return `<div class="v2-team is-joined is-dissolved">
+    <div class="v2-team-l">
+      <p class="v2-team-tag is-off">해체된 팀 · 라운드권 응모 취소</p>
+      <div class="lt-head"><h3>${esc(maskName(L.name))} 님 팀</h3><p class="lt-count"><b>-</b>/${TEAM_SIZE}명</p></div>
+      <p class="v2-team-msg">${L.withdrawn ? '팀 대표가' : '팀원이'} 탈퇴해 팀이 해체되었습니다.</p>
+      <p class="v2-team-sub">이 팀의 라운드권 응모는 취소되어 다시 응모할 수 없지만, 내 추가 경품 응모는 그대로 유지됩니다.${u.dissolved ? '' : u.code ? ' 내가 만든 팀으로는 계속 참여할 수 있어요.' : ' 내 초대코드로 새 팀을 만들어 계속 참여할 수 있어요.'}</p>
+    </div>
+    <ul class="v2-slots" aria-hidden="true">${slotsHTML(L, mem, { meId: u.id })}</ul>
+  </div>`;
   return `<div class="v2-team is-joined">
     <div class="v2-team-l">
       <p class="v2-team-tag is-line">초대받아 합류한 팀 · 팀원</p>
@@ -2213,8 +2246,9 @@ function joinedTeamCard(u){
 const CODE_NEXT = encodeURIComponent('/?code=1');
 function ctaState(){
   const u = me(), ph = phase();
-  if (ph === 'end') return { label: '이벤트가 종료되었습니다', act: '', off: true, help: '당첨자는 이벤트 종료 후 개별 안내합니다(일정 추후 안내).' };
+  if (ph === 'end') return { label: '이벤트가 종료되었습니다', act: '', off: true, help: '당첨자는 2027.01.22(금) 발표 후 개별 안내합니다.' };
   if (!u) return { label: '친구 초대하고 나만의 팀 꾸리기', act: `go('/login?next=${CODE_NEXT}')`, help: '로그인 후 초대코드를 발급받으세요' };
+  if (u.dissolved) return { label: '팀이 해체되어 재응모할 수 없습니다', act: '', off: true, help: '팀원이 탈퇴해 내 팀의 라운드권 응모가 취소되었습니다. 내 추가 경품 응모는 유지됩니다.' };
   const n = invitees(u).length;
   if (u.entered || n >= MAX_INVITES) return { label: '응모 완료 · 내 팀 보기', act: `go('/my')`, done: true, help: '4명 팀이 완성되어 자동 응모되었습니다.' };
   return { label: u.code ? '내 초대코드 보기' : '친구 초대하고 나만의 팀 꾸리기', act: 'openCode()', help: `친구 ${MAX_INVITES - n}명 남았습니다${u.code ? ` · 내 코드 <b>${esc(u.code)}</b>` : ' · 누르면 바로 초대코드가 발급됩니다'}` };
@@ -2229,6 +2263,7 @@ function shareInvite(){ openCode(); }
 function openCode(){
   const u = me(); if (!u) return go('/login?next=' + CODE_NEXT);
   if (phase() === 'end'){ toast('이벤트가 종료되어 초대코드를 만들 수 없습니다.'); return; }
+  if (u.dissolved){ toast('팀원이 탈퇴해 팀이 해체되었습니다. 재응모할 수 없습니다.'); return; }
   const isNew = !u.code; const code = ensureCode(u);
   const list = invitees(u), n = teamCount(u), link = inviteLink(code);
   const closed = list.length >= MAX_INVITES;
@@ -2257,7 +2292,7 @@ const COURSES = [
 /* 영화 관람권: 공식 이미지가 없어 직접 그린 티켓(로고 없음) */
 const MOVIE_ART = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#ededed"/><g transform="rotate(-8 100 100)"><path d="M38 62h124a8 8 0 0 1 8 8v18a12 12 0 0 0 0 24v18a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8v-18a12 12 0 0 0 0-24V70a8 8 0 0 1 8-8z" fill="#1b1b1b"/><path d="M128 70v60" stroke="#ff4600" stroke-width="2" stroke-dasharray="4 4"/><text x="44" y="94" font-size="11" font-weight="700" letter-spacing="2" fill="#bdbdbd">MOVIE</text><text x="44" y="118" font-size="22" font-weight="800" fill="#fff">관람권</text><text x="148" y="108" text-anchor="middle" font-size="20" font-weight="800" fill="#ff4600">2</text><text x="148" y="122" text-anchor="middle" font-size="9" font-weight="700" fill="#bdbdbd">매</text></g></svg>`;
 const GOODS = [
-  { nm: '롯데시네마 관람권', sub: '1인 2매 (총 200매)', ct: 100, art: MOVIE_ART, note: '이미지는 예시입니다.' },
+  { nm: '롯데시네마 관람권', sub: '1인 2매 (총 200매)', ct: 100, art: MOVIE_ART, note: '모바일 관람권 번호를 문자로 보내 드려요. 이미지는 예시입니다.' },
   { nm: 'PGA투어 드라이버 커버', sub: 'PGA투어 라이선스 헤드커버', ct: 3, img: 'assets/prize-driver-cover.jpg', alt: 'PGA 투어 라이선스 드라이버 헤드커버(예시 이미지)', note: '이미지는 예시이며 실제 경품과 다를 수 있습니다.' },
   { nm: '볼빅 골프공', sub: '모델 추후 안내', ct: 30, img: 'assets/prize-volvik-ball.png', alt: '볼빅 골프공 패키지(예시 이미지)', note: '이미지는 예시이며 실제 경품과 다를 수 있습니다.' }
 ];
@@ -2276,7 +2311,7 @@ function prizesHTML(h = 'h3'){
       <li class="v2-good"><div class="ph">${g.img ? `<img src="${g.img}" alt="${g.alt}" loading="lazy" width="600" height="600">` : g.art}</div>
         <div class="bd"><p class="nm">${g.nm}</p><p class="sub">${g.sub}</p><p class="ct">${g.ct}<small>명</small></p><p class="ex">${g.note}</p></div></li>`).join('')}
     </ul>
-    <div class="v2-odds"><p class="k">Tip</p><p class="v">4명 팀을 완성하면 <b>팀원 모두의 당첨 확률 UP!</b></p><p class="s">확률 산정 기준은 추후 안내</p></div>`;
+    <div class="v2-odds"><p class="k">Tip</p><p class="v">4명 팀을 완성하면 <b>팀원 모두의 당첨 확률 2배!</b></p><p class="s">추가 경품(관람권 · 드라이버 커버 · 골프공) 대상</p></div>`;
 }
 
 /* 하단 고정 바: 히어로 CTA가 화면 밖으로 나가면 나타납니다. */
@@ -2343,20 +2378,20 @@ function Promo(q = {}){
   const u = me(), ph = phase();
   const list = u ? invitees(u) : [];
   const n = teamCount(u);
-  const [gSt, pSt] = GAME_ST[ph];
+  const [gSt, pSt, tSt] = GAME_ST[ph];
   const post = ph === 'post' || ph === 'end';
   const dEnd = dday(EV_END);
   const c = ctaState();
   const liveNow = ph === 'gcg' ? ['2026 PGA 투어 옵텀 골프채널 게임스', '팀 매킬로이 vs 팀 셰플러'] : ph === 'pnc' ? ['2026 PGA 투어 챔피언스 PNC 챔피언십', '프로와 가족이 한 팀'] : null;
   const slots = slotsHTML(u, list, { mine: true, meId: u?.id });
-  const two = teamTotal(u) === MAX_TEAMS;
+  const jL = joinedTeam(u), two = !!jL;
   const teamCta = !u ? 'go(\'/login?next=' + CODE_NEXT + '\')' : c.act;
   const teamLabel = ph === 'end' ? '이벤트 종료' : !u ? '초대코드 만들기' : c.done ? '응모 완료 · 내 팀 보기' : '초대 링크 공유하기';
 
   const hero = ph === 'end'
-    ? { eye: '이벤트 종료', h1: '친구초대 이벤트가<br><em>종료되었습니다</em>', lede: '<b>참여해 주셔서 감사합니다.</b><br>당첨자는 이벤트 종료 후 개별 안내드립니다.' }
+    ? { eye: '이벤트 종료', h1: '친구초대 이벤트가<br><em>종료되었습니다</em>', lede: '<b>참여해 주셔서 감사합니다.</b><br>당첨자는 2027.01.22(금) 발표 후 개별 안내드립니다.' }
     : post
-    ? { eye: '12월 팀 매치는 끝! 팀 꾸리기는 1월 17일까지', h1: '프로는 팀 매치!<br>우리는 <em>라운드 팀!</em>', lede: '<b>12월 팀 매치는 다시보기로, 나만의 팀은 1월 17일까지!</b><br>친구 3명이 가입하면 4인 라운드권 자동 응모!' }
+    ? { eye: '12월 팀 매치는 끝! 팀 꾸리기는 1월 18일까지', h1: '프로는 팀 매치!<br>우리는 <em>라운드 팀!</em>', lede: '<b>12월 팀 매치는 다시보기로, 나만의 팀은 1월 18일까지!</b><br>친구 3명이 가입하면 4인 라운드권 자동 응모!' }
     : { eye: '', h1: '프로는 팀 매치!<br>우리는 <em>라운드 팀!</em>', lede: '<b>12월 팀 매치 중계 보고, 나만의 팀을 꾸려 보세요.</b><br>친구 3명이 가입하면 4인 라운드권 자동 응모!' };
 
   const html = `
@@ -2374,7 +2409,7 @@ function Promo(q = {}){
       </div>
       <div class="v3-copy">
         <img class="logo-wide" src="assets/hero/gcg-logo-wide.png" alt="Optum Golf Channel Games" width="1248" height="444">
-        <p class="v3-badge"><span>이벤트 기간</span><span>2026.12.14(월) ~ 2027.01.17(일)</span>${ph !== 'end' ? `<i aria-hidden="true"></i><span>마감 ${dEnd > 0 ? `D-${dEnd}` : dEnd === 0 ? 'D-DAY' : '종료'}</span>` : ''}</p>
+        <p class="v3-badge"><span>이벤트 기간</span><span>2026.12.14(월) ~ 2027.01.18(월)</span>${ph !== 'end' ? `<i aria-hidden="true"></i><span>마감 ${dEnd > 0 ? `D-${dEnd}` : dEnd === 0 ? 'D-DAY' : '종료'}</span>` : ''}</p>
         ${hero.eye ? `<p class="v3-eye">${hero.eye}</p>` : ''}
         <h1 class="v3-h1" id="evTitle">${hero.h1}</h1>
         <p class="v3-lede">${hero.lede}</p>
@@ -2395,14 +2430,14 @@ function Promo(q = {}){
 
     <section class="p-sec" id="how" aria-labelledby="howTitle"><div class="wrap">
       <div class="p-head v2-head"><p class="v2-eyebrow">참여 방법</p><h2 id="howTitle">프로처럼 4명이 한 팀, 친구 3명이 가입하면 자동 응모</h2></div>
-      ${two ? `<div class="v2-teams-h"><p><b>참여 중인 팀 ${MAX_TEAMS}/${MAX_TEAMS}</b> 내가 만든 팀과 초대받아 합류한 팀, 2개 팀 모두 경품에 응모됩니다.</p></div>` : ''}
-      <div class="v2-team">
+      ${two ? `<div class="v2-teams-h"><p><b>참여 중인 팀 ${teamTotal(u)}/${MAX_TEAMS}</b> ${isDissolved(jL) && u.dissolved ? '두 팀 모두 탈퇴로 해체되어 라운드권 응모가 취소되었습니다. 내 추가 경품 응모는 유지됩니다.' : isDissolved(jL) ? '합류했던 팀은 탈퇴로 해체되었습니다. 라운드권은 내가 만든 팀으로 응모됩니다.' : u.dissolved ? '내가 만든 팀은 탈퇴로 해체되었습니다. 라운드권은 합류한 팀으로 응모됩니다.' : '내가 만든 팀과 초대받아 합류한 팀, 2개 팀 모두 경품에 응모됩니다.'}</p><p class="prize-rule">${PRIZE_RULE}</p></div>` : ''}
+      <div class="v2-team ${u?.dissolved ? 'is-dissolved' : ''}">
         <div class="v2-team-l">
-          ${two ? '<p class="v2-team-tag">내가 만든 팀 · 대표</p>' : ''}
-          <div class="lt-head"><h3>내 팀 현황</h3><p class="lt-count"><b>${n}</b>/${TEAM_SIZE}명</p></div>
-          <p class="v2-team-msg">${ph === 'end' ? '이벤트가 종료되었습니다.' : TEAM_MSG[n][0]}</p>
-          <p class="v2-team-sub">${ph === 'end' ? (u?.entered ? '우리 팀은 자동 응모되었습니다. 당첨 결과는 개별 안내합니다.' : '참여해 주셔서 감사합니다.') : TEAM_MSG[n][1]}</p>
-          <div class="v2-team-cta">${ph === 'end' ? `<button type="button" class="cta-pill is-off" disabled>${teamLabel}</button>` : `<button type="button" class="cta-pill ${c.done ? 'is-done' : ''}" onclick="${teamCta}">${teamLabel}${c.done ? '' : ARROW}</button>`}
+          ${u?.dissolved ? '<p class="v2-team-tag is-off">해체된 팀 · 라운드권 응모 취소</p>' : two ? '<p class="v2-team-tag">내가 만든 팀 · 대표</p>' : ''}
+          <div class="lt-head"><h3>내 팀 현황</h3><p class="lt-count"><b>${u?.dissolved ? '-' : n}</b>/${TEAM_SIZE}명</p></div>
+          <p class="v2-team-msg">${ph === 'end' ? '이벤트가 종료되었습니다.' : u?.dissolved ? '팀원이 탈퇴해 내 팀이 해체되었습니다.' : TEAM_MSG[n][0]}</p>
+          <p class="v2-team-sub">${ph === 'end' ? (u?.entered ? '우리 팀은 자동 응모되었습니다. 당첨 결과는 개별 안내합니다.' : '참여해 주셔서 감사합니다.') : u?.dissolved ? '이 팀의 라운드권 응모는 취소되어 빈자리를 채우거나 다시 응모할 수 없습니다. 남은 사람의 추가 경품 응모는 그대로 유지됩니다.' : TEAM_MSG[n][1]}</p>
+          <div class="v2-team-cta">${ph === 'end' || u?.dissolved ? `<button type="button" class="cta-pill is-off" disabled>${u?.dissolved ? '재응모 불가' : teamLabel}</button>` : `<button type="button" class="cta-pill ${c.done ? 'is-done' : ''}" onclick="${teamCta}">${teamLabel}${c.done ? '' : ARROW}</button>`}
             ${u?.code ? `<p class="cta-help">내 코드 <b>${esc(u.code)}</b> · <a href="#/my">내 팀 현황 자세히</a></p>` : ''}</div>
         </div>
         <ul class="v2-slots" aria-label="내 팀 ${n}/${TEAM_SIZE}명">${slots}</ul>
@@ -2420,7 +2455,7 @@ function Promo(q = {}){
       </div>
 
       ${ph !== 'end' ? `<div class="v2-two" aria-labelledby="twoH">
-        <div class="tx"><p class="v2-team-tag">최대 2개 팀</p><h3 id="twoH">초대받아 가입했다면, <em>나도 팀 대표가 될 수 있어요</em></h3><p>${TWO_TEAM_COPY}</p></div>
+        <div class="tx"><p class="v2-team-tag">최대 2개 팀</p><h3 id="twoH">초대받아 가입했다면, <em>나도 팀 대표가 될 수 있어요</em></h3><p>${TWO_TEAM_COPY}</p><p class="prize-rule">${PRIZE_RULE}</p></div>
         <ol class="dia" aria-label="2개 팀 구성 예시">
           <li><span class="k">팀원으로 참여</span><b>초대받아 합류한 팀</b><span class="dots" aria-hidden="true"><i class="l"></i><i class="me"></i><i></i><i></i></span><small>친구 팀의 팀원으로 응모</small></li>
           <li class="plus" aria-hidden="true">+</li>
@@ -2436,8 +2471,10 @@ function Promo(q = {}){
           <tbody>
             <tr><th scope="row">추가 경품<small>관람권 · 드라이버 커버 · 골프공</small></th><td><b class="ok">자동 응모</b>초대코드를 만들면 응모</td><td><b class="ok">자동 응모</b>가입을 마치면 바로 응모</td></tr>
             <tr><th scope="row">4인 라운드권<small>3팀</small></th><td><b class="ok">팀 완성 시 응모</b>당첨되면 대표자에게 지급</td><td><b>대표자 팀으로 함께</b>당첨되면 4명이 함께 라운드</td></tr>
-            <tr class="is-bonus"><th scope="row">팀 완성 혜택</th><td colspan="2"><b>4명이 모이면 팀원 모두의 추가 경품 당첨 확률 UP</b></td></tr>
+            <tr class="is-bonus"><th scope="row">팀 완성 혜택</th><td colspan="2"><b>4명이 모이면 팀원 모두의 추가 경품 당첨 확률 2배</b></td></tr>
             <tr><th scope="row">새 팀 만들기<small>1인 최대 2개 팀</small></th><td><b>초대받아 가입한 친구도 대표자로</b>나만의 초대코드로 새 팀을 꾸릴 수 있어요</td><td><b class="ok">2개 팀 모두 응모</b>합류한 팀 + 내가 만든 팀</td></tr>
+            <tr><th scope="row">중복 당첨<small>당첨 기준</small></th><td colspan="2"><b>경품은 1인 1개만</b>라운드권과 개별 경품은 중복 당첨되지 않으며, 내가 속한 두 팀이 함께 라운드권에 당첨되지는 않습니다.</td></tr>
+            <tr><th scope="row">탈퇴 시<small>팀 해체</small></th><td colspan="2"><b>팀이 해체되고 라운드권 응모가 취소돼요</b>팀 대표든 팀원이든 한 명이라도 탈퇴하면 그 팀은 해체되어 라운드권 응모가 취소되며, 빈자리를 채우거나 다시 응모할 수 없습니다. 남은 사람의 추가 경품 응모는 그대로 유지됩니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -2445,7 +2482,7 @@ function Promo(q = {}){
     </div></section>
 
     <section class="p-sec is-alt" id="games" aria-labelledby="gmTitle"><div class="wrap">
-      <div class="p-head v2-head"><p class="v2-eyebrow">${post ? '12월 대회 다시보기' : '이후 대회 정보'}</p><h2 id="gmTitle">${post ? '프로들의 팀 매치, 다시보기로 만나세요' : '프로들은 팀 매치, 우리는 라운드 팀!'}</h2><p>SPOTV NOW Golf와 함께하는 12월 골프 빅매치</p></div>
+      <div class="p-head v2-head"><p class="v2-eyebrow">${ph === 'end' ? '대회 다시보기' : ph === 'post' ? '12월 대회 다시보기 · 1월 팀 컵 예정' : '이후 대회 정보'}</p><h2 id="gmTitle">${ph === 'end' ? '프로들의 팀 매치, 다시보기로 만나세요' : ph === 'post' ? '12월 팀 매치는 다시보기로, 1월엔 팀 컵!' : '프로들은 팀 매치, 우리는 라운드 팀!'}</h2><p>2027년에도 계속되는 골프 빅매치, SPOTV NOW Golf와 함께!</p></div>
       ${post ? `<div class="v2-video" role="img" aria-label="PGA 프로모 영상 자리, 추후 삽입">
         <img src="assets/kv-golf-channel-games.jpg" alt="" width="1280" height="720" loading="lazy">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
@@ -2454,6 +2491,7 @@ function Promo(q = {}){
       <ul class="v2-sched">
         <li><p class="d"><b>12.17 (목)</b><span>오전 9시 (예정)</span></p><p class="t"><b>2026 옵텀 골프채널 게임스</b><span>SPOTV NOW Golf 생중계</span></p>${gameBtns(gSt, '옵텀 골프채널 게임스')}</li>
         <li><p class="d"><b>12.21 (월)</b><span>오전 2시 (예정)</span></p><p class="t"><b>2026 PGA투어 챔피언스 PNC 챔피언십</b><span>SPOTV NOW Golf 생중계</span></p>${gameBtns(pSt, 'PNC 챔피언십')}</li>
+        <li><p class="d"><b>1.15 (금) ~ 17 (일)</b><span>시간 추후 반영</span></p><p class="t"><b>2027 DP월드투어 팀 컵</b><span>SPOTV NOW Golf 생중계 (예정)</span></p>${gameBtns(tSt, 'DP월드투어 팀 컵')}</li>
       </ul>
       <div class="v2-games">
         <article class="v2-game">
@@ -2470,6 +2508,25 @@ function Promo(q = {}){
             <li><b>2연패 도전</b><span>맷 쿠차, 지난해 아들 캐머런 → 올해 아들 카슨과</span></li>
             <li><b>최다 우승자</b><span>랑거(6승), 올해는 딸 크리스티나와</span></li></ul></div></div>
         </article>
+        <!-- 2027 DP 월드투어 팀 컵(1.15~17, 11.30 추가): 명단 미발표라 선수 사진 없이 팀 구성·경기방식·관전 포인트만 -->
+        <article class="v2-game v2-tc-card">
+          <div class="gh"><span class="v2-tag is-line">라이더컵 전초전 · 팀 매치플레이</span><h3>2027 DP 월드투어 팀 컵</h3><p>라이더컵에서는 한 팀인 유럽 선수들이 영국·아일랜드와 유럽 대륙으로 나뉘어 맞붙는 팀 대항전. 유럽 라이더컵 대표팀의 실전 모의고사</p></div>
+          <div class="v2-tc-body">
+            <div class="v2-tc-teams">
+              <div class="v2-roster t-rory"><p class="rh">영국·아일랜드<span>지난 대회 우승</span></p><p class="v2-tc-nat">잉글랜드 · 스코틀랜드 · 웨일스 · 북아일랜드 · 아일랜드</p></div>
+              <div class="v2-roster t-scottie"><p class="rh">유럽 대륙</p><p class="v2-tc-nat">프랑스 · 스페인 · 이탈리아 · 덴마크 · 스웨덴 등</p></div>
+              <p class="v2-tc-cap">팀당 10명, 총 20명 (2025년 기준) · 2027 명단은 추후 발표</p>
+            </div>
+            <div class="v2-grules"><p class="k">경기방식 <span>3일간 25경기 · 13점 먼저 따면 우승</span></p><ul>
+              <li><b>1일차 포볼</b><span>2대2, 각자 공으로 치고 팀의 좋은 스코어 채택</span></li>
+              <li><b>2일차 포섬</b><span>2대2, 두 선수가 공 하나를 번갈아 침</span></li>
+              <li><b>3일차 싱글</b><span>1대1 매치플레이 10경기</span></li></ul></div>
+            <div class="v2-grules"><p class="k">관전 포인트</p><ul>
+              <li><b>100주년</b><span>2027 라이더컵 100주년, 유럽 3연패 도전의 첫 무대</span></li>
+              <li><b>지난 대회</b><span>2025 영국·아일랜드 17:8 완승 (단장 저스틴 로즈)</span></li>
+              <li><b>대표팀 직행</b><span>2023 팀 컵 출전자 20명 중 6명이 그해 라이더컵 합류</span></li></ul></div>
+          </div>
+        </article>
       </div>
       <p class="src-note">세계 랭킹은 OWGR ${OWGR_DATE} 기준. 선수 사진은 PGA TOUR · LPGA 공식 프로필(사용 허락 확인 필요). 중계 시간은 예정이며 바뀔 수 있습니다.</p>
       ${ph !== 'end' ? `<div class="v2-band"><p>프로들의 팀 매치도 즐기고<br><em>친구들과 함께 라운드도 떠나자!</em></p>${ctaButton('', '친구 초대하고 팀 꾸리기')}</div>` : ''}
@@ -2479,16 +2536,22 @@ function Promo(q = {}){
       <details class="v2-notice" open>
         <summary><h2 id="ntTitle">유의사항</h2><span class="pm" aria-hidden="true"></span></summary>
         <ul class="notice">
-          <li>이벤트 기간: 2026.12.14(월) ~ 2027.01.17(일) (예시)</li>
+          <li>이벤트 기간: 2026.12.14(월) ~ 2027.01.18(월)</li>
           <li>초대코드를 만든 사람과 그 초대코드로 신규 가입한 사람은 모두 추가 경품(롯데시네마 관람권, PGA 투어 드라이버 커버, 볼빅 골프공)에 자동 응모됩니다.</li>
           <li>초대코드를 만든 사람(대표자)을 포함해 4명이 한 팀이 되면 4인 라운드권에 자동 응모됩니다. 라운드권은 대표자에게 지급되며 대표자 팀 4명이 함께 이용합니다.</li>
-          <li>4명 팀을 완성하면 팀원 모두의 추가 경품 당첨 확률이 올라갑니다. 세부 기준은 추후 안내합니다.</li>
+          <li>4명 팀을 완성하면 팀원 모두의 추가 경품 당첨 확률이 2배가 됩니다.</li>
           <li>친구의 초대로 가입한 회원도 나만의 초대코드를 만들어 새 팀을 꾸릴 수 있습니다. 1인 최대 2개 팀(합류한 팀 1개 + 내가 만든 팀 1개)까지 구성할 수 있으며, 2개 팀 모두 경품에 응모됩니다.</li>
           <li>초대는 1인당 최대 3명까지 가능합니다. 초대코드로 3명이 가입을 마치면 해당 초대코드는 마감되어 더 이상 사용할 수 없습니다.</li>
           <li>초대받은 친구가 초대 링크(또는 초대코드)로 신규 회원 가입을 마쳐야 팀원으로 인정됩니다. 기존 회원, 탈퇴 후 재가입, 본인 명의 중복 가입은 인정되지 않습니다.</li>
           <li>마감되었거나 만료된 초대코드로 접속해도 회원 가입은 할 수 있으며, 이 경우 팀원으로 반영되지 않습니다.</li>
           <li>라운드 경품은 3팀(서산수CC 1팀, 파인비치 1팀, 군산CC 1팀)에게 드립니다. 파인비치 당첨 팀에게는 파인비치 호텔 숙박 50% 할인 혜택이 제공됩니다.</li>
-          <li>당첨자는 이벤트 종료 후 개별 안내합니다. 부정 참여가 확인되면 당첨이 취소될 수 있습니다.</li>
+          <li>경품은 1인 1개만 받을 수 있으며, 라운드권과 개별 경품은 중복 당첨되지 않습니다. 2개 팀에 속한 경우에도 두 팀이 함께 라운드권에 당첨되지는 않습니다.</li>
+          <li>팀 대표(초대코드를 만든 사람) 또는 팀원이 탈퇴하면 해당 팀은 해체되며, 그 팀의 4인 라운드권 응모는 취소됩니다. 해체된 팀은 빈자리를 채우거나 다시 응모할 수 없고, 해체된 팀의 초대코드로는 더 이상 팀원이 될 수 없습니다.</li>
+          <li>팀이 해체되어도 탈퇴하지 않은 대표자와 팀원의 추가 경품 응모는 그대로 유지됩니다. 탈퇴한 사람의 응모는 모두 취소됩니다.</li>
+          <li>해체된 팀의 팀원도 나만의 초대코드로 새 팀을 만들어 계속 참여할 수 있습니다.</li>
+          <li>응모 마감 이후(당첨자 발표 전후 모두) 탈퇴하면 당첨이 취소됩니다.</li>
+          <li>당첨자는 2027.01.22(금) 발표 후 개별 안내합니다. 부정 참여가 확인되면 당첨이 취소될 수 있습니다.</li>
+          <li>롯데시네마 관람권은 당첨자에게 모바일 관람권 번호(난수번호)를 문자(SMS)로 보내 드립니다. 우편으로는 발송하지 않습니다.</li>
           <li>경품 지급을 위해 당첨자에 한하여 필요한 개인정보를 수집할 수 있습니다.</li>
           <li>경품에 대한 제세공과금은 SPOTV에서 부담합니다. 단, 제세공과금 신고 대상 경품의 경우 신분증 사본 등 관련 서류의 제출을 요청할 수 있으며, 제출을 거부하거나 지정된 기한 내 제출하지 않을 경우 당첨이 취소될 수 있습니다.</li>
         </ul>
@@ -2497,7 +2560,7 @@ function Promo(q = {}){
   </main>
   ${footer()}
   ${ph !== 'end' ? `<div class="dock" id="dock" inert><div class="wrap dock-in">
-    <div class="dock-team"><span class="pips" aria-hidden="true">${Array.from({ length: TEAM_SIZE }, (_, i) => `<i class="${i < n ? (i === 0 ? 'me' : 'f') : ''}"></i>`).join('')}</span><p><b>내 팀 ${n}/${TEAM_SIZE}명</b> · 01.17(일) 마감 ${dEnd > 0 ? `D-${dEnd}` : 'D-DAY'}</p></div>
+    <div class="dock-team"><span class="pips" aria-hidden="true">${Array.from({ length: TEAM_SIZE }, (_, i) => `<i class="${i < n ? (i === 0 ? 'me' : 'f') : ''}"></i>`).join('')}</span><p><b>${u?.dissolved ? '내 팀 해체 · 재응모 불가' : `내 팀 ${n}/${TEAM_SIZE}명`}</b> · 01.18(월) 마감 ${dEnd > 0 ? `D-${dEnd}` : 'D-DAY'}</p></div>
     ${ctaButton('', u ? (u.code ? '초대코드 공유하기' : '초대코드 만들기') : '초대코드 만들기')}
   </div></div>` : ''}`;
   return { html, dock: ph !== 'end', after: () => {
@@ -2541,7 +2604,7 @@ function Login(q){
     <div class="sng-login-visual" aria-hidden="true">
       <img src="assets/kv-pga-tour.jpg" alt="">
       <div class="kv-caption"><strong>프로는 팀 매치! 우리는 라운드 팀!</strong><span>친구 3명을 초대해 4명 팀이 되면 4인 라운드권에 자동 응모됩니다.</span></div>
-      <p class="kv-foot">이벤트 기간 2026.12.14(월) ~ 2027.01.17(일) · SPOTV NOW Golf</p>
+      <p class="kv-foot">이벤트 기간 2026.12.14(월) ~ 2027.01.18(월) · SPOTV NOW Golf</p>
     </div>
     <div class="sng-login-panel">
       <div class="sng-form is-panel">
@@ -2632,7 +2695,8 @@ function inviteBlock(){
     </section>`;
   }
   const msg = {
-    ended: ['친구초대 이벤트가 종료되었습니다', `이벤트 기간(~2027.01.17)이 끝나 초대코드 <b>${esc(code)}</b>는 팀원으로 반영되지 않습니다. 일반 회원 가입은 계속할 수 있습니다.`],
+    ended: ['친구초대 이벤트가 종료되었습니다', `이벤트 기간(~2027.01.18)이 끝나 초대코드 <b>${esc(code)}</b>는 팀원으로 반영되지 않습니다. 일반 회원 가입은 계속할 수 있습니다.`],
+    dissolved: ['해체된 팀의 초대코드입니다', `팀 구성원의 탈퇴로 초대코드 <b>${esc(code)}</b>의 팀이 해체되었습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
     closed: ['이미 마감된 초대코드입니다', `${esc(maskName(cs.user?.name))} 님의 팀은 4명이 모두 모여 초대코드 <b>${esc(code)}</b>가 마감되었습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
     expired: ['사용 기간이 끝난 초대코드입니다', `초대코드 <b>${esc(code)}</b>는 사용 기간이 끝나 팀원으로 반영되지 않습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
     invalid: ['확인되지 않는 초대코드입니다', `링크의 초대코드 <b>${esc(code)}</b>를 찾을 수 없습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`]
@@ -2646,7 +2710,7 @@ function benefitsBlock(){
     <h2 id="bnfH">가입하면 이런 혜택이 있어요</h2>
     <ul>
       <li><span class="v2-tag">가입 즉시</span><p><b>추가 경품 자동 응모</b>롯데시네마 관람권 · PGA 투어 드라이버 커버 · 볼빅 골프공</p></li>
-      <li><span class="v2-tag is-line">팀 완성</span><p><b>4인 라운드권 응모</b>4명이 모이면 서산수CC · 파인비치 · 군산CC 라운드권 추첨, 팀원 모두 추가 경품 당첨 확률 UP</p></li>
+      <li><span class="v2-tag is-line">팀 완성</span><p><b>4인 라운드권 응모</b>4명이 모이면 서산수CC · 파인비치 · 군산CC 라운드권 추첨, 팀원 모두 추가 경품 당첨 확률 2배</p></li>
       <li><span class="v2-tag is-line">중계 시청</span><p><b>골프 중계를 한곳에서</b>PGA 투어 · LPGA · DP 월드투어 · LET 생중계부터 하이라이트, 다시보기까지</p></li>
       <li><span class="v2-tag is-line">내 팀도</span><p><b>나도 팀 대표가 될 수 있어요</b>가입 후 나만의 초대코드를 만들어 친구 3명과 새 팀을 꾸릴 수 있습니다. 최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.</p></li>
     </ul>
@@ -2694,7 +2758,7 @@ function signupStep(){
       ${teamSlots(ref, invitees(ref))}
       <p>${ref.entered ? `팀원 4명이 모두 모여 <b>${esc(maskName(ref.name))} 님의 팀이 자동 응모</b>되었습니다.` : `팀 ${invitees(ref).length + 1}/${TEAM_SIZE}명. 친구 ${MAX_INVITES - invitees(ref).length}명이 더 모이면 자동 응모됩니다.`}</p>
     </section>` : '';
-  const skipped = { closed: '마감된 초대코드', expired: '사용 기간이 끝난 초대코드', invalid: '확인되지 않는 초대코드', ended: '이벤트가 종료된 초대코드' }[r.refState];
+  const skipped = { closed: '마감된 초대코드', expired: '사용 기간이 끝난 초대코드', invalid: '확인되지 않는 초대코드', ended: '이벤트가 종료된 초대코드', dissolved: '해체된 팀의 초대코드' }[r.refState];
   return `
     <div class="sng-page-head"><h1 class="sng-page-title" tabindex="-1">회원 가입</h1>${stepper(3)}<p class="sng-page-desc">회원 가입이 완료되었습니다.</p></div>
     <div class="done-mark" aria-hidden="true"><span class="sng-check-box"></span></div>
@@ -2724,7 +2788,7 @@ function checkRef(el){
   if (cs.state === 'valid'){ h.classList.add('ok'); h.textContent = `확인되었습니다. ${maskName(cs.user.name)} 님의 팀(현재 ${invitees(cs.user).length + 1}/${TEAM_SIZE}명)에 합류합니다.`; }
   else {
     h.classList.add('err');
-    h.textContent = { closed: '이미 마감된 초대코드입니다.', expired: '사용 기간이 끝난 초대코드입니다.', invalid: '확인되지 않는 초대코드입니다.', ended: '이벤트가 종료되었습니다.' }[cs.state] + ' 코드 없이 일반 회원으로 가입됩니다.';
+    h.textContent = { closed: '이미 마감된 초대코드입니다.', expired: '사용 기간이 끝난 초대코드입니다.', invalid: '확인되지 않는 초대코드입니다.', ended: '이벤트가 종료되었습니다.', dissolved: '해체된 팀의 초대코드입니다.' }[cs.state] + ' 코드 없이 일반 회원으로 가입됩니다.';
   }
   signupValid(el.form);
 }
@@ -2763,7 +2827,7 @@ function My(){
   const code = ph === 'end' && !u.code ? null : ensureCode(u);
   const list = invitees(u); const cnt = list.length;
   const n = teamCount(u);
-  const closed = cnt >= MAX_INVITES || ph === 'end';
+  const closed = cnt >= MAX_INVITES || ph === 'end' || u.dissolved;
   /* 초대 링크는 회원가입 페이지로 바로 연결되고 코드를 파라미터로 넘깁니다. */
   const link = code ? inviteLink(code) : '';
   const rows = list.map((x, i) => `
@@ -2780,17 +2844,19 @@ function My(){
       <span class="avatar" aria-hidden="true">${esc(u.name[0])}</span>
       <div style="min-width:0">
         <h1 class="band-name">${esc(u.name)}<small>님</small></h1>
-        <p class="band-status">${code ? `내 초대코드 <b>${code}</b>${closed ? ' · 마감' : ''}` : '초대코드 없음'} · 참여 중인 팀 <b>${teamTotal(u)}/${MAX_TEAMS}</b>${u.referredBy ? ` (${esc(maskName(byCode(u.referredBy)?.name))} 님 팀 팀원)` : ''}</p>
+        <p class="band-status">${code ? `내 초대코드 <b>${code}</b>${closed ? ' · 마감' : ''}` : '초대코드 없음'} · 참여 중인 팀 <b>${teamTotal(u)}/${MAX_TEAMS}</b>${u.referredBy ? ` (${esc(maskName(byCode(u.referredBy)?.name))} 님 팀 ${isDissolved(byCode(u.referredBy)) ? '해체' : '팀원'})` : ''}</p>
       </div>
     </div></section>
 
     <div class="wrap"><div class="sec">
       <div class="my-grid">
         <section class="card" aria-labelledby="cdTitle">
-          <div class="card-h"><h2 id="cdTitle">내 초대코드</h2><span class="st-tag">${closed ? '마감' : `남은 초대 ${MAX_INVITES - cnt}명`}</span></div>
+          <div class="card-h"><h2 id="cdTitle">내 초대코드</h2><span class="st-tag">${u.dissolved ? '해체' : closed ? '마감' : `남은 초대 ${MAX_INVITES - cnt}명`}</span></div>
           <p class="code-big" id="myCode" ${closed ? 'style="color:var(--text-disabled)"' : ''}>${code || '-'}</p>
           ${ph === 'end'
             ? `<p class="help">이벤트가 종료되어 초대코드를 더 이상 사용할 수 없습니다.</p>`
+            : u.dissolved
+            ? `<p class="help">팀원이 탈퇴해 팀이 해체되어 이 초대코드는 더 이상 사용할 수 없습니다. 재응모할 수 없습니다.</p>`
             : closed
             ? `<p class="help">친구 3명이 모두 가입해 초대코드가 마감되었습니다. 이 코드로 접속한 사람에게는 마감 안내가 보이며, 일반 회원 가입만 할 수 있습니다.</p>`
             : `<button type="button" class="cta-pill" onclick="share('${esc(link)}')">초대 링크 공유하기${ARROW}</button>
@@ -2802,16 +2868,18 @@ function My(){
         </section>
 
         <section class="card ${u.entered ? 'is-active' : ''}" aria-labelledby="pgTitle">
-          <div class="card-h"><h2 id="pgTitle">${teamTotal(u) === MAX_TEAMS ? '내가 만든 팀 · 대표' : '내 팀 현황'}</h2><span class="st-tag ${u.entered ? 'is-on' : ''}">${u.entered ? '라운드권 자동 응모 완료' : '팀 구성 중'}</span></div>
+          <div class="card-h"><h2 id="pgTitle">${joinedTeam(u) ? '내가 만든 팀 · 대표' : '내 팀 현황'}</h2><span class="st-tag ${u.entered && !u.dissolved ? 'is-on' : ''}">${u.dissolved ? '해체 · 라운드권 응모 취소' : u.entered ? '라운드권 자동 응모 완료' : '팀 구성 중'}</span></div>
+          ${u.dissolved ? '<p class="v2-my-msg"><b>팀원이 탈퇴해 내 팀이 해체되었습니다.</b>이 팀의 라운드권 응모는 취소되어 빈자리를 채우거나 다시 응모할 수 없습니다. 내 추가 경품 응모는 그대로 유지됩니다.</p>' : ''}
           <p class="count"><b id="cnt">${n}</b><span>/ ${TEAM_SIZE}명</span></p>
           <div class="bar" role="progressbar" aria-label="팀 구성 진행률" aria-valuemin="1" aria-valuemax="${TEAM_SIZE}" aria-valuenow="${n}"><i style="width:${n / TEAM_SIZE * 100}%"></i></div>
           ${teamSlots(u, list, { me: 'owner', ownerLabel: '나' })}
           <p class="v2-my-msg"><b>${TEAM_MSG[n][0]}</b>${TEAM_MSG[n][1]}</p>
           ${u.entered ? `<p class="entered" id="enteredBox"><span class="sng-check-box" aria-hidden="true"></span><span>4명 팀이 완성되어 4인 라운드권에 자동 응모되었습니다.<small>${fmt(u.enteredAt)} · 당첨 시 대표자(나)에게 지급</small></span></p>` : ''}
-          <p class="help">추가 경품: ${code ? '<b>자동 응모 완료</b>' : '초대코드를 만들면 자동 응모'}${u.entered ? ' · 팀 완성 보너스로 당첨 확률 UP' : ''}</p>
+          <p class="help">추가 경품: ${code ? '<b>자동 응모 완료</b>' : '초대코드를 만들면 자동 응모'}${u.entered ? ' · 팀 완성 보너스로 당첨 확률 2배' : ''}</p>
         </section>
       </div>
-      ${teamTotal(u) === MAX_TEAMS ? `<section class="v2-my-joined" aria-label="초대받아 합류한 팀">${joinedTeamCard(u)}</section>` : `<p class="v2-my-two">${TWO_TEAM_COPY}</p>`}
+      ${joinedTeam(u) ? `<section class="v2-my-joined" aria-label="초대받아 합류한 팀">${joinedTeamCard(u)}</section>` : `<p class="v2-my-two">${TWO_TEAM_COPY}</p>`}
+      <p class="v2-my-two">${PRIZE_RULE}</p>
 
       <section class="sec" style="padding-bottom:0" aria-labelledby="frTitle">
         <div class="sng-section-head sec-head" style="justify-content:flex-start"><h2 class="sng-section-title" id="frTitle">가입한 팀원</h2><span class="sub">${cnt} / ${MAX_INVITES}명</span></div>
@@ -2842,6 +2910,7 @@ function simulateFriend(){
   const u = me();
   if (!u){ toast('먼저 로그인해 주세요.'); return; }
   if (phase() === 'end'){ closeModal(); toast('이벤트가 종료되어 친구 가입을 시뮬레이션할 수 없습니다.'); return; }
+  if (u.dissolved){ closeModal(); toast('해체된 팀은 빈자리를 채울 수 없습니다.'); return; }
   ensureCode(u);
   if (invitees(u).length >= MAX_INVITES){ closeModal(); toast('초대코드가 마감되어 더 초대할 수 없습니다.'); return; }
   const wasEntered = u.entered;
@@ -2852,11 +2921,32 @@ function simulateFriend(){
   if (!wasEntered && u.entered) setTimeout(() => toast('4명 팀이 완성되어 자동 응모되었습니다. 초대코드는 마감됩니다.'), 1800);
   render();
 }
+/* 데모: 합류한 팀의 대표가 탈퇴 → 팀 해체(그 팀의 라운드권 응모 취소, 남은 사람의 추가 경품 응모는 유지) */
+/* 데모: 내 팀의 팀원 1명이 탈퇴 → 내 팀 해체(재응모 불가). 되돌리기는 memberWithdrawUndo() */
+function memberWithdraw(){
+  const u = me(); if (!u){ toast('먼저 로그인해 주세요.'); return; }
+  const list = invitees(u);
+  if (!list.length || u.dissolved){ toast('탈퇴시킬 팀원이 없습니다. 먼저 친구를 추가해 주세요.'); return; }
+  const last = list[list.length - 1];
+  db.users = db.users.filter(x => x.id !== last.id);
+  u.dissolved = true; u.entered = false; u.enteredAt = null;
+  save(); closeModal(); render();
+  toast(`${maskName(last.name)} 님이 탈퇴해 내 팀이 해체되었습니다. (데모)`);
+}
+function memberWithdrawUndo(){ const u = me(); if (!u) return; u.dissolved = false; checkEntry(u); save(); closeModal(); render(); toast('내 팀 해체를 되돌렸습니다. (데모)'); }
+function leaderWithdraw(){
+  const u = me(), L = joinedTeam(u);
+  if (!L || isDissolved(L)){ toast('해체할 합류 팀이 없습니다. 먼저 2개 팀 상태로 바꿔 주세요.'); return; }
+  L.withdrawn = true; L.entered = false; L.enteredAt = null;
+  save(); closeModal(); render();
+  toast(`${maskName(L.name)} 님이 탈퇴해 팀이 해체되었습니다. (데모)`);
+}
 /* 데모: 참여 중인 팀 수 전환. 2개 팀 = 샘플 팀(GNJOIN02)에 초대받아 합류한 회원으로 표시 */
 function setTeamMode(n){
   const u = me(); if (!u){ toast('먼저 로그인해 주세요.'); return; }
   ensureSeeds(); ensureCode(u);
   const L = byCode('GNJOIN02');
+  L.withdrawn = false; L.dissolved = false; checkEntry(L);
   if (n === 2 && !u.referredBy){ u.referredBy = L.code; checkEntry(L); }
   if (n === 1 && u.referredBy){
     const prev = byCode(u.referredBy); u.referredBy = null;
@@ -2902,7 +2992,15 @@ function openTools(){
         <button type="button" class="sng-btn sng-btn-primary sng-btn-lg" id="simBtn" ${u && !(u.code && invitees(u).length >= MAX_INVITES) ? '' : 'disabled'} onclick="simulateFriend()">${u && u.code && invitees(u).length >= MAX_INVITES ? '초대코드 마감됨' : '친구 추가'}</button>
         <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" id="rmBtn" ${u && invitees(u).length ? '' : 'disabled'} onclick="removeFriend()">마지막 친구 제거</button>
       </div>
-      <p class="help">${u ? `현재 팀원 ${invitees(u).length}/${MAX_INVITES}명 · 제거하면 팀 인원이 줄고, 팀이 완성됐던 경우 응모 완료와 코드 마감이 풀립니다.` : ''}</p>
+      <p class="help">${u ? `현재 팀원 ${invitees(u).length}/${MAX_INVITES}명 · "마지막 친구 제거"는 데모용 되돌리기입니다(실제 정책: 팀원이 탈퇴하면 팀 해체).` : ''}</p>
+    </div>
+    <div class="tools-grp">
+      <h3>탈퇴 시 팀 해체</h3><p class="help">대표든 팀원이든 한 명이라도 탈퇴하면 그 팀은 해체되고 라운드권 응모가 취소되며 재응모할 수 없습니다. 남은 사람의 추가 경품 응모는 유지됩니다.</p>
+      ${u ? `<div class="btn-row">
+        <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" ${invitees(u).length && !u.dissolved ? '' : 'disabled'} onclick="memberWithdraw()">내 팀 팀원 탈퇴 (팀 해체)</button>
+        <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" ${joinedTeam(u) && !isDissolved(joinedTeam(u)) ? '' : 'disabled'} onclick="leaderWithdraw()">합류한 팀 대표 탈퇴 (팀 해체)</button>
+        ${u.dissolved ? '<button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" onclick="memberWithdrawUndo()">내 팀 해체 되돌리기</button>' : ''}
+      </div>` : '<p class="help">로그인한 뒤 사용할 수 있습니다.</p>'}
     </div>
     <div class="tools-grp">
       <h3>가입 분기 미리보기</h3><p class="help">샘플 초대 링크로 회원가입 화면을 엽니다. 어떤 코드여도 가입은 계속할 수 있습니다.</p>
@@ -2915,10 +3013,10 @@ function openTools(){
     </div>
     <div class="tools-grp">
       <h3>참여 중인 팀 수</h3><p class="help">${u ? '2개 팀: 내가 만든 팀 + 정** 님 팀에 초대받아 합류한 상태로 보여 줍니다. 1개 팀: 내가 만든 팀만 있는 상태입니다.' : '로그인한 뒤 사용할 수 있습니다.'}</p>
-      ${u ? chips([[1, '1개 팀'], [2, '2개 팀']], teamTotal(u), 'setTeamMode') : ''}
+      ${u ? chips([[1, '1개 팀'], [2, '2개 팀']], joinedTeam(u) ? 2 : 1, 'setTeamMode') : ''}
     </div>
     <div class="tools-grp">
-      <h3>화면 단계</h3><p class="help">이벤트는 1.17까지 운영됩니다. 대회 중계 상태와 12.22 대회 종료 후, 이벤트 종료 화면을 확인할 수 있습니다.</p>
+      <h3>화면 단계</h3><p class="help">이벤트는 1.18까지 운영됩니다. 대회 중계 상태와 12.22 대회 종료 후, 이벤트 종료 화면을 확인할 수 있습니다.</p>
       ${chips(PHASES, phase(), 'setPhase')}
     </div>
     <div class="tools-grp">
