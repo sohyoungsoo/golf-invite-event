@@ -549,15 +549,9 @@ html { scrollbar-color: var(--surface-300) var(--bg-100); }
 /* Dock: appears when the lineup CTA leaves the screen */
 .dock { visibility: hidden; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; background: color-mix(in srgb, var(--bg-100) 94%, transparent); border-top: 1px solid var(--line-200); transform: translateY(100%); transition: transform .35s cubic-bezier(.16, 1, .3, 1), visibility 0s .35s; }
 .dock.show { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
-.dock-in { display: flex; align-items: center; gap: var(--space-6); min-height: 80px; padding-top: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
-.dock-team { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
-.pips { display: flex; gap: var(--space-1); }
-.pips i { width: 28px; height: 8px; border-radius: var(--radius-full); background: var(--surface-300); }
-.pips i.f { background: var(--text-150); }
-.pips i.me { background: var(--brand); }
-.dock-team p { font: 400 15px/22px var(--font-sans); color: var(--text-250); }
-.dock-team p b { color: var(--text-100); }
-.dock .cta-pill { margin-left: auto; min-height: 52px; font-size: 17px; }
+.dock-in { display: flex; align-items: center; min-height: 80px; padding-top: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
+/* 12.02 리뷰: 하단 띠 전체가 버튼 하나 (히어로 CTA와 같은 동작) */
+.dock .cta-pill { flex: 1; width: 100%; min-height: 56px; font-size: 18px; }
 body.has-dock .fab { bottom: calc(80px + var(--space-4) + 56px + var(--space-3) + env(safe-area-inset-bottom)); }
 body.has-dock .site-foot { padding-bottom: calc(80px + var(--space-6)); }
 
@@ -707,7 +701,6 @@ body.has-dock .site-foot { padding-bottom: calc(80px + var(--space-6)); }
 
 /* Invite header on signup */
 .inv { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-200); }
-.inv .from { align-self: flex-start; background: var(--surface-300); }
 .inv .team { margin-top: 0; }
 .inv .team li { min-height: 72px; font-size: 13px; }
 .inv p { font: var(--type-helper); color: var(--text-250); }
@@ -763,9 +756,7 @@ body.has-dock .top-btn { bottom: calc(80px + var(--space-4) + env(safe-area-inse
 .tools-grp .sng-chips { justify-content: flex-start; gap: var(--space-2); }
 .tools-grp .sng-chip { height: 44px; padding: 0 var(--space-4); font-size: 15px; }
 .tools-grp .sng-btn { width: 100%; }
-.spinner { width: 36px; height: 36px; margin: var(--space-2) auto var(--space-4); border: 3px solid var(--surface-300); border-top-color: var(--text-150); border-radius: var(--radius-full); animation: spin .8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } .bar > i, .toast { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar > i, .toast { transition: none; } }
 
 /* ===== Forms ===== */
 .f-label { display: block; margin-bottom: var(--space-2); font: 700 14px/20px var(--font-sans); color: var(--text-250); }
@@ -778,9 +769,6 @@ body.has-dock .top-btn { bottom: calc(80px + var(--space-4) + env(safe-area-inse
 .form-err:empty { display: none; }
 .sng-pwd-toggle { width: 44px; height: 44px; right: var(--space-1); font: 400 13px var(--font-sans); color: var(--text-300); }
 .sng-field.has-toggle .sng-input { padding-right: 56px; }
-.code-input { text-transform: uppercase; letter-spacing: 1px; }
-.or { display: flex; align-items: center; gap: var(--space-3); font: 400 13px var(--font-sans); color: var(--text-300); }
-.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line-200); }
 .sng-form-links { min-height: 44px; flex-wrap: wrap; gap: var(--space-2); }
 .sng-form-links .sng-check { min-height: 44px; }
 .sng-form-links button { min-height: 44px; }
@@ -828,13 +816,10 @@ body.has-dock .top-btn { bottom: calc(80px + var(--space-4) + env(safe-area-inse
 .band-name { font: 700 24px/32px var(--font-sans); color: var(--text-100); }
 .band-name small { font: 400 20px var(--font-sans); color: var(--text-400); margin-left: var(--space-1); }
 .band-status { font: 400 18px/26px var(--font-sans); color: var(--text-200); margin-top: var(--space-1); overflow-wrap: anywhere; }
-.band-status b { letter-spacing: 1px; }
 .my-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .my-grid .card { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .card-h { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .card-h h2 { font: 700 20px/28px var(--font-sans); color: var(--text-100); }
-.code-big { font: 700 36px/1.1 var(--font-sans); letter-spacing: 3px; color: var(--text-100); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.link-line { font: 400 13px/20px var(--font-sans); color: var(--text-300); overflow-wrap: anywhere; }
 .my-grid .btn-row .sng-btn { flex: 1 1 140px; }
 .count { display: flex; align-items: baseline; gap: var(--space-2); color: var(--text-100); }
 .count b { font: 700 48px/1 var(--font-sans); letter-spacing: -1px; }
@@ -860,9 +845,6 @@ body.has-dock .top-btn { bottom: calc(80px + var(--space-4) + env(safe-area-inse
 .board .sng-board-row .s { text-align: center; }
 .sng-empty { border-top: 1px solid var(--line-250); border-bottom: 1px solid var(--line-250); }
 .demo-hint { margin-top: var(--space-6); text-align: center; font: 400 13px/20px var(--font-sans); color: var(--text-300); }
-
-/* Inviter chip (회원가입 초대 정보) */
-.from { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1); border-radius: var(--radius-full); background: var(--surface-200); color: var(--text-200); font: 400 15px var(--font-sans); }
 
 /* ===== 가독성: 홍보 페이지·내 팀 현황 글자 키우기 ===== */
 main.promo { --type-helper: 400 16px/25px var(--font-sans); --type-body: 400 18px/28px var(--font-sans); --text-300: var(--text-250); }
@@ -1015,10 +997,8 @@ main.promo .notice-wrap h2 { font-size: 28px; line-height: 36px; }
   .facts .v2 { font-size: 15px; line-height: 23px; }
   .lt-msg { font-size: 17px; line-height: 26px; }
   .cta-pill { min-height: 56px; font-size: 18px; }
-  .dock-in { gap: var(--space-3); min-height: 72px; }
-  .dock-team p { display: none; }
-  .pips i { width: 16px; }
-  .dock .cta-pill { flex: 1; min-height: 48px; font-size: 16px; padding: 0 var(--space-4); }
+  .dock-in { min-height: 72px; }
+  .dock .cta-pill { min-height: 52px; font-size: 17px; padding: 0 var(--space-4); }
 
   .p-sec { padding: var(--space-12) 0; }
   .p-head { display: block; margin-bottom: var(--space-6); }
@@ -1131,7 +1111,6 @@ main.promo .notice-wrap h2 { font-size: 28px; line-height: 36px; }
   .band-name { font-size: 20px; line-height: 28px; }
   .band-name small { font-size: 16px; }
   .band-status { font-size: 15px; line-height: 22px; }
-  .code-big { font-size: 30px; }
   .board .sng-board-row { grid-template-columns: 28px 1fr auto; padding: var(--space-3) 0; }
   .board .sng-board-row .d { grid-column: 2; grid-row: 2; text-align: left; padding-left: calc(36px + var(--space-3)); }
   .board .sng-board-row .s { grid-column: 3; grid-row: 1 / span 2; }
@@ -1453,6 +1432,15 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-odds .v { font: 400 17px/1.5 var(--font-sans); color: var(--text-200); }
 .v2-odds .v b { color: #fff; }
 .v2-odds .s { font: 400 14px/1.4 var(--font-sans); color: var(--text-300); white-space: nowrap; }
+/* 12.02 리뷰: 당첨자 발표 안내 (경품 섹션 맨 아래) */
+.v2-ann { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-6); margin-top: var(--space-3); padding: var(--space-4) var(--space-6); border-radius: 12px; background: #141414; border: 1px solid #262626; }
+.v2-ann .ann-when { display: flex; align-items: baseline; gap: var(--space-3); padding-right: var(--space-6); border-right: 1px solid #333; white-space: nowrap; }
+.v2-ann .ann-when .k { font: 700 16px/1.3 var(--font-sans); color: var(--text-250); }
+.v2-ann .ann-when b { font: 800 24px/1.2 var(--font-sans); letter-spacing: -0.5px; color: var(--text-100); font-variant-numeric: tabular-nums; }
+.v2-ann .ann-when b small { margin-left: 2px; font: 700 17px/1 var(--font-sans); color: var(--text-250); }
+.v2-ann ul { display: flex; flex-wrap: wrap; gap: 4px var(--space-6); list-style: none; }
+.v2-ann li { position: relative; padding-left: 14px; font: 400 16px/1.5 var(--font-sans); color: var(--text-200); }
+.v2-ann li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #ff7a45; }
 
 /* ---------- 참여 방법: 내 팀 현황 ---------- */
 .v2-team { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: center; gap: var(--space-12); padding: 36px 40px; border-radius: 16px; background: #121212; border: 1px solid #2a2a2a; }
@@ -1508,13 +1496,33 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-video .play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; }
 .v2-video .play svg { width: 36px; height: 36px; margin-left: 4px; }
 .v2-video .lbl { position: absolute; left: 20px; bottom: 18px; padding: 6px 12px; border-radius: var(--radius-sm); background: rgba(0,0,0,.75); font: 700 16px/1.3 var(--font-sans); color: #fff; }
-.v2-sched { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-6); list-style: none; }
-.v2-sched li { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding: 18px 22px; border-radius: 14px; background: #121212; border: 1px solid #2a2a2a; }
-.v2-sched .d { display: flex; flex-direction: column; min-width: 120px; }
-.v2-sched .d b { font: 800 22px/1.3 var(--font-sans); color: var(--text-100); font-variant-numeric: tabular-nums; }
-.v2-sched .d span, .v2-sched .t span { font: 400 15px/1.4 var(--font-sans); color: var(--text-300); }
-.v2-sched .t { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.v2-sched .t b { font: 700 19px/1.4 var(--font-sans); color: var(--text-100); }
+/* 12.02 리뷰: 이후 대회 일정 = 영상 클립처럼 썸네일 카드 3개 (PC 3단 · 모바일 가로 스와이프) */
+.v2-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-6); list-style: none; }
+.v2-clip { position: relative; /* 안쪽 sr-only 글자가 가로 스크롤 밖으로 새어 페이지가 넓어지지 않게 */ display: flex; flex-direction: column; min-width: 0; border-radius: 14px; overflow: hidden; background: #121212; border: 1px solid #2a2a2a; }
+.v2-clip .th { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0b0b; }
+.v2-clip .th img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.v2-clip:hover .th img { transform: scale(1.04); }
+.v2-clip .th::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 45%); pointer-events: none; }
+.v2-clip .bdg { position: absolute; z-index: 1; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius-tag); background: rgba(0,0,0,.72); color: #fff; font: 800 13px/1 var(--font-sans); letter-spacing: .2px; }
+.v2-clip .bdg.is-live { background: var(--live); letter-spacing: 1px; }
+.v2-clip .bdg.is-live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: clip-blink 1.2s ease-in-out infinite; }
+.v2-clip .bdg.is-vod { background: #fff; color: #111; }
+@keyframes clip-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .v2-clip .bdg.is-live i { animation: none; } .v2-clip .th img { transition: none; } }
+/* 팀 컵: 사진이 없어 투어 로고와 대회명으로 만든 썸네일(가짜 사진 아님) */
+.v2-clip .th.is-made { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(ellipse 70% 90% at 50% 110%, #1d3b5c 0%, #0f1d30 55%, #090f1a 100%); }
+.v2-clip .th.is-made img { width: auto; height: 22%; object-fit: contain; transform: none; }
+.v2-clip .th.is-made b { font: 900 clamp(20px, 2.1vw, 28px)/1 var(--font-sans); letter-spacing: 3px; color: #fff; }
+.v2-clip .th.is-made span { font: 700 13px/1 var(--font-sans); letter-spacing: 2px; color: #9fb4d0; }
+.v2-clip .th.is-made::after { background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px); }
+.v2-clip .bd { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+.v2-clip .d { font: 700 15px/1.4 var(--font-sans); color: #ff7a45; font-variant-numeric: tabular-nums; }
+.v2-clip .t { font: 800 19px/1.35 var(--font-sans); letter-spacing: -0.4px; color: var(--text-100); word-break: keep-all; }
+.v2-clip .s { font: 400 14px/1.4 var(--font-sans); color: var(--text-300); }
+/* 버튼은 카드 맨 아래에 붙여 세 카드의 버튼 높이를 맞춥니다. */
+.v2-clip .act { margin-top: auto; padding-top: 14px; }
+.v2-clip .act > .v2-gbtn, .v2-clip .v2-gbtns { width: 100%; }
+.v2-clip .v2-gbtns .v2-gbtn { flex: 1 1 118px; padding: 0 10px; }
 .v2-gbtns { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .v2-gbtn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; font: 800 16px/1 var(--font-sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
 .v2-gbtn.is-live { background: var(--live); }
@@ -1560,7 +1568,7 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-tc-nat { padding: 12px 14px; font: 400 15px/1.55 var(--font-sans); color: var(--text-250); word-break: keep-all; }
 .v2-tc-cap { margin-top: 2px; font: 400 14px/1.5 var(--font-sans); color: var(--text-300); word-break: keep-all; text-wrap: pretty; }
 /* 팀 컵 일정(1.15~17)은 날짜가 길어, 데스크톱에서 날짜 칸 너비를 통일해 대회명 시작 위치를 맞춤 */
-@media (min-width: 768px) { .v2-tc-card .v2-grules li { grid-template-columns: 96px minmax(0, 1fr); } .v2-sched .d { flex: 0 0 200px; } }
+@media (min-width: 768px) { .v2-tc-card .v2-grules li { grid-template-columns: 96px minmax(0, 1fr); } }
 @media (max-width: 1023px) { .v2-tc-body { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 유의사항 (접기) ---------- */
@@ -1575,11 +1583,9 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-notice .notice { padding: 0 26px 26px 44px; }
 .v2-notice .notice li { font: 400 16px/1.75 var(--font-sans); color: var(--text-250); }
 
-/* ---------- 초대코드 창 ---------- */
+/* ---------- 초대 링크 창 (12.02 리뷰: 코드는 보여 주지 않고 링크 공유·복사만) ---------- */
 .code-sheet { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); width: 100%; padding: var(--space-3) 0; text-align: center; }
 .cs-lead { font: 700 18px/1.45 var(--font-sans); color: var(--text-100); }
-.cs-code { padding: var(--space-4); border-radius: var(--radius-md); background: var(--bg-100); font: 800 40px/1.1 var(--font-sans); letter-spacing: 4px; color: var(--text-100); font-variant-numeric: tabular-nums; }
-.cs-code.is-off { color: var(--text-disabled); }
 .cs-btns { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-2); }
 .code-sheet .team li { min-height: 76px; }
 .code-sheet .help { font-size: 14px; }
@@ -1594,16 +1600,17 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v2-inv .lead { font: 400 16px/1.6 var(--font-sans); color: var(--text-200); }
 .v2-inv .team { width: 100%; }
 .v2-inv p { font-size: 15px; }
-.inv-code { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 14px 16px; border-radius: 12px; background: #1a1a1a; }
-.inv-code span { color: var(--text-300); }
-.inv-code b { display: inline-flex; align-items: center; gap: 6px; font: 800 20px/1 var(--font-sans); letter-spacing: 1.5px; }
-.v2-bnf { padding: 20px; border-radius: 14px; background: #121212; border: 1px solid #2a2a2a; }
-.v2-bnf h2 { margin-bottom: var(--space-3); font: 800 18px/1.4 var(--font-sans); color: var(--text-100); }
-.v2-bnf ul { display: flex; flex-direction: column; gap: var(--space-3); list-style: none; }
-.v2-bnf li { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; gap: var(--space-3); }
-.v2-bnf .v2-tag { justify-content: center; height: 24px; font-size: 12px; margin-top: 1px; }
-.v2-bnf p { font: 400 15px/1.55 var(--font-sans); color: var(--text-250); }
-.v2-bnf p b { display: block; font: 700 16px/1.45 var(--font-sans); color: var(--text-100); }
+/* 12.02 리뷰: 초대 링크 가입은 이메일 회원가입만 (간편 가입 미지원) 안내 */
+.inv-via { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #1a1a1a; text-align: left; }
+.v2-inv .inv-via p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font: 400 15px/1.4 var(--font-sans); color: var(--text-300); }
+.v2-inv .inv-via p b { display: inline-flex; align-items: center; gap: 6px; font: 800 16px/1.3 var(--font-sans); color: var(--text-100); }
+.v2-inv .inv-via small { font: 400 13px/1.5 var(--font-sans); color: var(--text-300); }
+/* 가입 완료: 상태 한 줄 (합류 / 반영 안 됨) */
+.done-st { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #121212; border: 1px solid #2a2a2a; text-align: center; }
+.done-st b { font: 800 19px/1.45 var(--font-sans); letter-spacing: -0.3px; color: var(--text-100); word-break: keep-all; }
+.done-st b em { font-style: normal; color: #ff7a45; }
+.done-st span { font: 400 15px/1.55 var(--font-sans); color: var(--text-250); word-break: keep-all; }
+.done-st.is-off { background: transparent; border-color: var(--line-200); }
 
 /* ---------- 마이페이지: 팀 상태 문구 + 나만의 팀 카드 ---------- */
 .v2-my-msg { font: 400 15px/1.55 var(--font-sans); color: var(--text-250); }
@@ -1667,6 +1674,8 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
   .v2-courses { grid-template-columns: minmax(0, 1fr); }
   .v2-goods { grid-template-columns: minmax(0, 1fr); }
   .v2-odds { grid-template-columns: minmax(0, 1fr); }
+  .v2-ann { grid-template-columns: minmax(0, 1fr); padding: var(--space-4) 20px; }
+  .v2-ann .ann-when { padding: 0 0 var(--space-3); border-right: 0; border-bottom: 1px solid #333; }
   .v2-cardwrap { grid-template-columns: minmax(0, 1fr); }
   .v2-cardcol { position: static; }
   .demo-bar .more { display: none; }
@@ -1711,9 +1720,11 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
   .v2-rule tr.is-bonus td::before { content: none; }
   .v2-rule tr.is-bonus td { grid-column: 1 / -1; }
   .v2-center .cta-pill, .v2-band .cta-pill { width: 100%; min-width: 0; }
-  .v2-sched li { padding: 16px; }
-  .v2-sched .v2-gbtn, .v2-sched .v2-gbtns { width: 100%; }
-  .v2-sched .v2-gbtns .v2-gbtn { flex: 1; }
+  /* 클립 카드: 가로로 밀어 보기(다음 카드가 살짝 보이게). 좌우 여백까지 스크롤 영역을 넓혀 페이지는 넘치지 않게 */
+  .v2-clips { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scrollbar-width: none; }
+  .v2-clips::-webkit-scrollbar { display: none; }
+  .v2-clip { scroll-snap-align: start; }
+  .v2-clip .th.is-made b { font-size: 22px; }
   .v2-game { padding: var(--space-4); }
   .v2-roster img, .v2-pnc img { width: 54px; height: 54px; }
   .v2-roster li b, .v2-pnc li b { font-size: 13px; }
@@ -1727,7 +1738,6 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
   .demo-bar { gap: var(--space-1); font-size: 12px; }
   .v2-cardsec-h h2 { font-size: 26px; }
   .v2-sharebtns { grid-template-columns: minmax(0, 1fr); }
-  .cs-code { font-size: 32px; letter-spacing: 3px; }
   .cs-btns { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1751,7 +1761,6 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 .v3-copy { position: absolute; left: 50%; top: 36px; width: 560px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 1; }
 .v3-copy .logo-wide { display: block; width: 140px; height: auto; margin-bottom: 18px; }
 .v3-badge { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px; padding: 9px 16px; border-radius: var(--radius-md); background: var(--brand); color: #fff; font: 700 16px/1.3 var(--font-sans); }
-.v3-badge i { width: 1px; height: 16px; background: rgba(255,255,255,.5); }
 .v3-eye { margin-top: 14px; padding: 6px 14px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); font: 700 15px/1.3 var(--font-sans); color: #fff; }
 .v3-h1 { margin-top: 22px; font: 900 60px/1.16 var(--font-sans); letter-spacing: -2px; color: #fff; text-shadow: 0 2px 18px rgba(8,20,42,.6); }
 .v3-h1 em { font-style: normal; color: var(--brand); }
@@ -1804,7 +1813,6 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 }
 @media (max-width: 600px) {
   .v3-badge { gap: 4px 8px; padding: 7px 12px; font-size: 14px; }
-  .v3-badge i { height: 12px; }
   .v3-h1 { font-size: 36px; line-height: 1.18; letter-spacing: -1px; }
   .v3-lede { font-size: 15px; }
   .v3-visual { height: 280px; }
@@ -1873,10 +1881,11 @@ main.v2 .v2-head p:not(.v2-eyebrow) { max-width: none; margin-top: var(--space-3
 /* Ver.2 데모: Ver.1(golfInviteDemo.v2)과 데이터가 섞이지 않게 키를 따로 씁니다. */
 const KEY = 'golfInviteDemo.ver2';
 /* 초대 규칙: 초대한 사람(A) + 친구 3명 = 한 팀(4명). A는 최대 3명까지 초대할 수 있고,
-   3명이 가입을 마치면 자동 응모되며 A의 초대코드는 마감(비활성화)됩니다. */
+   3명이 가입을 마치면 자동 응모되며 A의 초대 링크는 마감(비활성화)됩니다.
+   내부적으로는 링크의 ?ref= 값(코드)으로 팀을 찾지만, 사용자에게 코드를 보여 주지는 않습니다(12.02 리뷰). */
 const MAX_INVITES = 3;
 const TEAM_SIZE = MAX_INVITES + 1;
-const DEFAULT = { users: [], session: null, loginMode: 'both', winnerScope: 'rep', eventEnd: '2027-01-17', savedEmail: '', phase: 'pre' };
+const DEFAULT = { users: [], session: null, winnerScope: 'rep', eventEnd: '2027-01-17', savedEmail: '', phase: 'pre' };
 let db = load();
 function load(){ try { const r = JSON.parse(localStorage.getItem(KEY)); return r ? { ...DEFAULT, ...r } : structuredClone(DEFAULT); } catch (e) { return structuredClone(DEFAULT); } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
@@ -1884,7 +1893,8 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e
 const me = () => db.users.find(u => u.id === db.session) || null;
 const byCode = c => db.users.find(u => u.code && u.code === (c || '').trim().toUpperCase()) || null;
 const invitees = u => db.users.filter(x => x.referredBy && x.referredBy === u.code).sort((a, b) => a.createdAt - b.createdAt);
-/* 초대코드 상태: none(입력 없음) · invalid(없는 코드) · expired(기간 만료) · closed(3명 마감) · valid */
+/* 초대 링크 상태(링크의 ?ref= 값 기준): none(링크 없음) · invalid(없는 링크) · expired(기간 만료) · dissolved(팀 해체) · closed(3명 마감) · valid
+   ended(이벤트 종료)는 메인 화면에는 없고, 가입 완료 시점의 재확인(데모 도구 '가입 중 상태 변경')에서만 씁니다. */
 function codeState(c){
   const v = (c || '').trim().toUpperCase();
   if (!v) return { state: 'none', user: null };
@@ -1892,11 +1902,10 @@ function codeState(c){
   if (!u) return { state: 'invalid', user: null };
   if (u.codeExpired) return { state: 'expired', user: u };
   if (u.withdrawn || u.dissolved) return { state: 'dissolved', user: u }; /* 대표·팀원 탈퇴 → 팀 해체, 재응모 불가 */
-  if (phase() === 'end') return { state: 'ended', user: u };
   if (invitees(u).length >= MAX_INVITES) return { state: 'closed', user: u };
   return { state: 'valid', user: u };
 }
-/* Ver.2 회의 확정: 라운드권은 초대코드를 만든 대표자에게 지급(대표자 팀 4명 이용) */
+/* Ver.2 회의 확정: 라운드권은 초대 링크를 만든 대표자에게 지급(대표자 팀 4명 이용) */
 const WINNER = { all: '팀원 4명 모두', rep: '대표자' };
 const hash = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return 'h' + h; }; // demo only, not security
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1994,7 +2003,8 @@ const EVENT_NAME = '친구초대 이벤트';
 const WATCH_URL = 'https://www.spotvnowgolf.co.kr/?utm_source=golf-invite&utm_medium=header';
 const PLAY_IC = '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--brand)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg>';
 const EXT_IC = '<svg class="ext" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const watchBtn = () => `<a class="watch" href="${WATCH_URL}" target="_blank" rel="noopener" aria-label="SPOTV NOW Golf에서 중계 보기 (새 창)">${PLAY_IC}<span class="l">SPOTV NOW Golf에서 중계 보기</span><span class="s">중계 보기</span>${EXT_IC}</a>`;
+/* 12.02 리뷰: 버튼명 '더 많은 골프 콘텐츠 보러가기'. 1024~1279px은 짧은 이름, 모바일(767px 이하)은 아이콘만(전체 이름은 aria-label) */
+const watchBtn = () => `<a class="watch" href="${WATCH_URL}" target="_blank" rel="noopener" aria-label="더 많은 골프 콘텐츠 보러가기 (새 창)">${PLAY_IC}<span class="l">더 많은 골프 콘텐츠 보러가기</span><span class="s">골프 콘텐츠 더보기</span>${EXT_IC}</a>`;
 
 function gnb(active){
   const u = me();
@@ -2094,13 +2104,7 @@ function teamSlots(owner, list, opts = {}){
   return `<ul class="team ${opts.lg ? 'is-lg' : ''}" aria-label="팀 구성 ${Math.min(list.length + 1, TEAM_SIZE)}/${TEAM_SIZE}명">${cells.join('')}</ul>`;
 }
 
-/* ---------- 대회 날짜와 D-day (날짜 기준, 방송 시간은 미정) ---------- */
-const TEE_OFF = new Date(2026, 11, 17);
-const PNC_DAY = new Date(2026, 11, 21);
-function dday(target){ const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((target - today) / 86400000); }
-const ddText = n => n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '종료';
-
-/* ---------- 상태별 CTA: 비로그인 / 코드 없음 / 팀 구성 중 / 응모 완료 ---------- */
+/* ---------- 상태별 CTA: 비로그인 / 링크 없음 / 팀 구성 중 / 응모 완료 ---------- */
 const ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* 참여 방법 일러스트 (직접 그린 SVG, 320×200). 장식용이라 화면 읽기 프로그램에는 숨기고 설명은 글로 제공 */
 const avatarSil = (cx, cy, fill = 'rgba(255,255,255,.92)') => `<circle cx="${cx}" cy="${cy - 6}" r="7.5" fill="${fill}"/><path d="M${cx - 12} ${cy + 15}a12 10 0 0 1 24 0z" fill="${fill}"/>`;
@@ -2110,7 +2114,7 @@ const spark = (x, y, s, c) => `<path d="M${x} ${y - s}C${x + s * .15} ${y - s * 
 const CREST = (c1, c2, ch, id) => `<svg class="crest" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="cr-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="M32 3 59 12.5V34c0 17.5-11.5 29-27 35C16.5 63 5 51.5 5 34V12.5z" fill="url(#cr-${id})" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/><path d="M14 22h36" stroke="rgba(255,255,255,.35)" stroke-width="2"/><text x="32" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">${ch}</text></svg>`;
 const TEAM_COLOR = { rory: ['#6fb5ac', '#2f6f67'], scottie: ['#8aa0d8', '#3d5592'] };
 const ART = {
-  /* 1. 초대코드 티켓 */
+  /* 1. 초대 링크 티켓 (12.02 리뷰: 코드 글자 대신 '초대 링크') */
   code: `<svg class="st-art" viewBox="0 0 320 200" aria-hidden="true">
     <defs>
       <linearGradient id="a1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1a0a"/><stop offset="1" stop-color="#131313"/></linearGradient>
@@ -2124,8 +2128,8 @@ const ART = {
       <path d="M120 74v52" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 5"/>
       <circle cx="89" cy="100" r="17" fill="#fff"/>
       <g fill="#e4e4e4"><circle cx="83" cy="94" r="2"/><circle cx="91" cy="92" r="2"/><circle cx="96" cy="99" r="2"/><circle cx="86" cy="102" r="2"/><circle cx="93" cy="107" r="2"/><circle cx="82" cy="109" r="2"/></g>
-      <text x="142" y="89" font-size="12" font-weight="700" letter-spacing="2.5" fill="rgba(255,255,255,.85)">MY CODE</text>
-      <text x="141" y="122" font-size="31" font-weight="800" letter-spacing="2" fill="#fff">GN7K2Q</text>
+      <text x="142" y="89" font-size="12" font-weight="700" letter-spacing="2.5" fill="rgba(255,255,255,.85)">MY INVITE</text>
+      <text x="141" y="122" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#fff">초대 링크</text>
     </g>
     ${spark(266, 40, 9, '#ffd0b3')}${spark(52, 160, 7, '#ffb48a')}${spark(282, 158, 5, '#fff')}
   </svg>`,
@@ -2173,14 +2177,15 @@ const ART = {
    Ver.2 이벤트 메인 (#/) - 이벤트가 먼저, 대회는 뒤에
    회의(11.26) 반영: 이벤트명·내용·CTA 먼저 / 1.18까지 운영(11.30 확정, 기존 1.17에서 변경) / 12.22 대회 종료 후 형태
    ========================================================= */
-const EV_START = new Date(2026, 11, 14), EV_END = new Date(2027, 0, 18);
 /* 화면 단계(데모): 실제 서비스에서는 날짜로 자동 전환 */
-const PHASES = [['pre', '대회 전 (12.14~16)'], ['gcg', '게임스 LIVE (12.17)'], ['pnc', 'PNC LIVE (12.21)'], ['post', '대회 종료 후 (12.22~1.18)'], ['end', '이벤트 종료 (1.19~)']];
-function phase(){ const q = parse().q.phase; return PHASES.some(([v]) => v === q) ? q : (PHASES.some(([v]) => v === db.phase) ? db.phase : 'pre'); }
+/* 12.02 리뷰: 이벤트 종료(1.19~) 화면은 없앱니다. 이벤트가 끝나면 도메인을 닫기 때문입니다. 예전 값 'end'는 'post'로 봅니다. */
+const PHASES = [['pre', '대회 전 (12.14~16)'], ['gcg', '게임스 LIVE (12.17)'], ['pnc', 'PNC LIVE (12.21)'], ['post', '대회 종료 후 (12.22~1.18)']];
+const phaseOf = v => v === 'end' ? 'post' : v;
+function phase(){ const q = phaseOf(parse().q.phase), s = phaseOf(db.phase); return PHASES.some(([v]) => v === q) ? q : (PHASES.some(([v]) => v === s) ? s : 'pre'); }
 function setPhase(v){ db.phase = v; save(); closeModal(); su = null; go(parse().path); toast(`화면 단계: ${PHASES.find(p => p[0] === v)[1]}`); }
 /* 대회별 중계 버튼 상태 [게임스, PNC, 팀 컵]: pre 알림 신청 · live 라이브 · end 하이라이트/다시보기
-   팀 컵(1.15~17)은 별도 단계가 없어 이벤트 종료(1.19~) 전까지는 알림 신청, 종료 후에는 다시보기 */
-const GAME_ST = { pre: ['pre', 'pre', 'pre'], gcg: ['live', 'pre', 'pre'], pnc: ['end', 'live', 'pre'], post: ['end', 'end', 'pre'], end: ['end', 'end', 'end'] };
+   팀 컵(1.15~17)은 별도 단계가 없어 이벤트 기간 내내 알림 신청으로 둡니다. */
+const GAME_ST = { pre: ['pre', 'pre', 'pre'], gcg: ['live', 'pre', 'pre'], pnc: ['end', 'live', 'pre'], post: ['end', 'end', 'pre'] };
 const inviteLink = code => `${location.href.split('#')[0]}#/signup?ref=${code}`;
 
 /* 내 팀 현황: 채워진 인원(빈 자리 수)마다 다른 안내 */
@@ -2189,21 +2194,21 @@ const TEAM_MSG = [
   ['나와 함께 라운드할 친구 3명을 초대해 보세요!', '초대 링크로 친구가 신규 가입하면 빈 자리가 하나씩 채워집니다.'],
   ['친구 2명만 더 모이면 우리 팀 완성!', '먼저 가입한 친구는 추가 경품에 이미 자동 응모되었어요.'],
   ['단 한 명! 라운드권 응모까지 한 걸음 남았어요.', '마지막 자리가 채워지면 팀원 모두의 추가 경품 당첨 확률이 2배가 됩니다.'],
-  ['팀 완성! 4인 라운드권에 자동 응모되었습니다.', '초대코드는 마감되었습니다. 당첨자 발표를 기다려 주세요.']
+  ['팀 완성! 4인 라운드권에 자동 응모되었습니다.', '초대 링크는 마감되었습니다. 당첨자 발표를 기다려 주세요.']
 ];
 const teamCount = u => u ? Math.min(invitees(u).length + 1, TEAM_SIZE) : 0;
 
-/* 최대 2개 팀: ① 내가 대표인 팀(내 초대코드) ② 친구의 초대로 가입하며 합류한 팀 */
+/* 최대 2개 팀: ① 내가 대표인 팀(내 초대 링크) ② 친구의 초대 링크로 가입하며 합류한 팀 */
 const MAX_TEAMS = 2;
 const joinedTeam = u => (u && u.referredBy) ? byCode(u.referredBy) : null;
 /* 참여 중인 팀 수: 대표가 탈퇴해 해체된 팀은 세지 않습니다. */
 /* 팀 해체(11.30 확정): 대표가 탈퇴(withdrawn)하거나 팀원이 탈퇴(dissolved)하면 그 팀은 해체 · 라운드권 응모 취소 · 재응모 불가
-   (남은 사람의 추가 경품 응모는 유지, 해체된 팀의 팀원이 자기 초대코드로 새 팀을 만드는 것은 허용) */
+   (남은 사람의 추가 경품 응모는 유지, 해체된 팀의 팀원이 자기 초대 링크로 새 팀을 만드는 것은 허용) */
 const isDissolved = L => !!(L && (L.withdrawn || L.dissolved));
 const teamTotal = u => u ? (u.dissolved ? 0 : 1) + ((joinedTeam(u) && !isDissolved(joinedTeam(u))) ? 1 : 0) : 0;
 /* 확정 정책(11.30): 경품 중복 당첨 불가 · 두 팀 라운드권 중복 당첨 불가 · 대표 탈퇴 시 팀 해체 */
 const PRIZE_RULE = '경품은 1인 1개만 받을 수 있어요(라운드권과 개별 경품 중복 당첨 불가). 내가 속한 두 팀이 함께 라운드권에 당첨되지는 않습니다.';
-const TWO_TEAM_COPY = '친구의 초대로 가입했다면, 나만의 초대코드를 만들어 친구 3명과 새 팀을 꾸릴 수 있어요. 1인 최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.';
+const TWO_TEAM_COPY = '친구의 초대 링크로 가입했다면, 나만의 초대 링크를 받아 친구 3명과 새 팀을 꾸릴 수 있어요. 1인 최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.';
 /* 팀 4칸: 대표 + 친구 3. opts.mine = 내가 대표인 팀, opts.meId = 나를 강조 */
 function slotsHTML(leader, members, opts = {}){
   return Array.from({ length: TEAM_SIZE }, (_, i) => {
@@ -2227,7 +2232,7 @@ function joinedTeamCard(u){
       <p class="v2-team-tag is-off">해체된 팀 · 라운드권 응모 취소</p>
       <div class="lt-head"><h3>${esc(maskName(L.name))} 님 팀</h3><p class="lt-count"><b>-</b>/${TEAM_SIZE}명</p></div>
       <p class="v2-team-msg">${L.withdrawn ? '팀 대표가' : '팀원이'} 탈퇴해 팀이 해체되었습니다.</p>
-      <p class="v2-team-sub">이 팀의 라운드권 응모는 취소되어 다시 응모할 수 없지만, 내 추가 경품 응모는 그대로 유지됩니다.${u.dissolved ? '' : u.code ? ' 내가 만든 팀으로는 계속 참여할 수 있어요.' : ' 내 초대코드로 새 팀을 만들어 계속 참여할 수 있어요.'}</p>
+      <p class="v2-team-sub">이 팀의 라운드권 응모는 취소되어 다시 응모할 수 없지만, 내 추가 경품 응모는 그대로 유지됩니다.${u.dissolved ? '' : u.code ? ' 내가 만든 팀으로는 계속 참여할 수 있어요.' : ' 내 초대 링크로 새 팀을 만들어 계속 참여할 수 있어요.'}</p>
     </div>
     <ul class="v2-slots" aria-hidden="true">${slotsHTML(L, mem, { meId: u.id })}</ul>
   </div>`;
@@ -2242,16 +2247,16 @@ function joinedTeamCard(u){
   </div>`;
 }
 
-/* ---------- CTA: 비로그인은 로그인/가입으로, 로그인은 바로 초대코드 표시 ---------- */
+/* ---------- CTA: 비로그인은 로그인/가입으로, 로그인은 바로 초대 링크 창 ---------- */
+/* 초대 링크 안에는 ?ref=코드가 들어 있지만, 사용자에게 코드를 따로 보여 주거나 복사하게 하지 않습니다(12.02 리뷰). */
 const CODE_NEXT = encodeURIComponent('/?code=1');
 function ctaState(){
-  const u = me(), ph = phase();
-  if (ph === 'end') return { label: '이벤트가 종료되었습니다', act: '', off: true, help: '당첨자는 2027.01.22(금) 발표 후 개별 안내합니다.' };
-  if (!u) return { label: '친구 초대하고 나만의 팀 꾸리기', act: `go('/login?next=${CODE_NEXT}')`, help: '로그인 후 초대코드를 발급받으세요' };
+  const u = me();
+  if (!u) return { label: '친구 초대하고 나만의 팀 꾸리기', act: `go('/login?next=${CODE_NEXT}')`, help: '로그인 후 초대 링크를 받으세요' };
   if (u.dissolved) return { label: '팀이 해체되어 재응모할 수 없습니다', act: '', off: true, help: '팀원이 탈퇴해 내 팀의 라운드권 응모가 취소되었습니다. 내 추가 경품 응모는 유지됩니다.' };
   const n = invitees(u).length;
   if (u.entered || n >= MAX_INVITES) return { label: '응모 완료 · 내 팀 보기', act: `go('/my')`, done: true, help: '4명 팀이 완성되어 자동 응모되었습니다.' };
-  return { label: u.code ? '내 초대코드 보기' : '친구 초대하고 나만의 팀 꾸리기', act: 'openCode()', help: `친구 ${MAX_INVITES - n}명 남았습니다${u.code ? ` · 내 코드 <b>${esc(u.code)}</b>` : ' · 누르면 바로 초대코드가 발급됩니다'}` };
+  return { label: u.code ? '내 초대 링크 공유하기' : '친구 초대하고 나만의 팀 꾸리기', act: 'openCode()', help: `친구 ${MAX_INVITES - n}명 남았습니다${u.code ? '' : ' · 누르면 바로 초대 링크가 만들어집니다'}` };
 }
 function ctaButton(id = '', label = ''){
   const c = ctaState();
@@ -2259,25 +2264,23 @@ function ctaButton(id = '', label = ''){
   return `<button type="button" class="cta-pill ${c.done ? 'is-done' : ''}" ${id ? `id="${id}"` : ''} onclick="${c.act}">${c.done ? c.label : (label || c.label)}${c.done ? '' : ARROW}</button>`;
 }
 function shareInvite(){ openCode(); }
-/* 로그인 상태에서 CTA를 누르면 바로 뜨는 초대코드 창 */
+/* 로그인 상태에서 CTA를 누르면 바로 뜨는 초대 링크 창 (링크 공유 · 링크 복사만, 코드 표시 없음) */
 function openCode(){
   const u = me(); if (!u) return go('/login?next=' + CODE_NEXT);
-  if (phase() === 'end'){ toast('이벤트가 종료되어 초대코드를 만들 수 없습니다.'); return; }
   if (u.dissolved){ toast('팀원이 탈퇴해 팀이 해체되었습니다. 재응모할 수 없습니다.'); return; }
   const isNew = !u.code; const code = ensureCode(u);
   const list = invitees(u), n = teamCount(u), link = inviteLink(code);
   const closed = list.length >= MAX_INVITES;
-  modal({ title: isNew ? '초대코드가 발급되었습니다' : '내 초대코드', wide: true, body: `
+  modal({ title: isNew ? '나만의 초대 링크가 만들어졌어요' : '내 초대 링크', wide: true, body: `
     <div class="code-sheet">
       <p class="cs-lead">${TEAM_MSG[n][0]}</p>
-      <p class="cs-code ${closed ? 'is-off' : ''}">${code}</p>
-      ${closed ? '<p class="help">4명 팀이 완성되어 초대코드가 마감되었습니다.</p>' : `
+      ${closed ? '<p class="help">4명 팀이 완성되어 초대 링크가 마감되었습니다.</p>' : `
       <div class="cs-btns">
         <button type="button" class="sng-btn sng-btn-primary sng-btn-lg" onclick="share('${esc(link)}')">초대 링크 공유하기</button>
-        <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" onclick="copy('${code}','초대코드를 복사했습니다.')">코드 복사</button>
+        <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" onclick="copy('${esc(link)}','초대 링크를 복사했습니다.')">링크 복사</button>
       </div>`}
       ${teamSlots(u, list, { me: 'owner', ownerLabel: '나' })}
-      <p class="help">링크를 받은 친구는 코드가 자동 입력된 회원가입 화면으로 바로 이동합니다. 신규 가입만 팀원으로 인정됩니다.</p>
+      <p class="help">링크를 받은 친구는 회원가입 화면으로 바로 이동합니다. 이 링크로 신규 가입한 경우에만 팀원으로 인정됩니다.</p>
     </div>`,
     buttons: [{ label: '내 팀 현황', onclick: "closeModal();go('/my')" }, { label: '닫기', primary: true, onclick: 'closeModal()' }] });
 }
@@ -2299,19 +2302,21 @@ const GOODS = [
 const GOODS_TOTAL = GOODS.reduce((s, g) => s + g.ct, 0);
 function prizesHTML(h = 'h3'){
   return `
-    <div class="v2-prz-h"><${h}>골프장 4인 라운드권</${h}><p><span class="v2-tag">대표자 팀</span>초대코드를 만든 대표자에게 지급됩니다</p></div>
+    <div class="v2-prz-h"><${h}>골프장 4인 라운드권</${h}><p><span class="v2-tag">대표자 팀</span>초대 링크를 만든 대표자에게 지급됩니다</p></div>
     <ul class="v2-courses">${COURSES.map(c => `
       <li class="v2-course">
         <div class="ph"><img src="${c.img}" alt="${c.alt}" loading="lazy" width="1200" height="1500" style="object-position:${c.pos}"><span class="src">${c.src}</span>${c.perk ? `<span class="perk">${c.perk}</span>` : ''}</div>
         <div class="bd"><${h === 'h2' ? 'h3' : 'h4'} class="nm">${c.nm}</${h === 'h2' ? 'h3' : 'h4'}><p class="ct">4인 라운드권 · <b>1팀</b></p></div>
       </li>`).join('')}
     </ul>
-    <div class="v2-prz-h"><${h}>추가 경품 ${GOODS_TOTAL}명</${h}><p><span class="v2-tag is-line">응모자 각각</span>초대코드를 만든 사람과 그 코드로 가입한 친구 모두 자동 응모됩니다.</p></div>
+    <div class="v2-prz-h"><${h}>추가 경품 ${GOODS_TOTAL}명</${h}><p><span class="v2-tag is-line">응모자 각각</span>초대 링크를 만든 사람과 그 링크로 가입한 친구 모두 자동 응모됩니다.</p></div>
     <ul class="v2-goods">${GOODS.map(g => `
       <li class="v2-good"><div class="ph">${g.img ? `<img src="${g.img}" alt="${g.alt}" loading="lazy" width="600" height="600">` : g.art}</div>
         <div class="bd"><p class="nm">${g.nm}</p><p class="sub">${g.sub}</p><p class="ct">${g.ct}<small>명</small></p><p class="ex">${g.note}</p></div></li>`).join('')}
     </ul>
-    <div class="v2-odds"><p class="k">Tip</p><p class="v">4명 팀을 완성하면 <b>팀원 모두의 당첨 확률 2배!</b></p><p class="s">추가 경품(관람권 · 드라이버 커버 · 골프공) 대상</p></div>`;
+    <div class="v2-odds"><p class="k">Tip</p><p class="v">4명 팀을 완성하면 <b>팀원 모두의 당첨 확률 2배!</b></p><p class="s">추가 경품(관람권 · 드라이버 커버 · 골프공) 대상</p></div>
+    <div class="v2-ann"><p class="ann-when"><span class="k">당첨자 발표</span><b>2027.01.22<small>(금)</small></b></p>
+      <ul><li>당첨자에게 개별 안내</li><li>관람권은 모바일 관람권 번호를 문자로 발송</li></ul></div>`;
 }
 
 /* 하단 고정 바: 히어로 CTA가 화면 밖으로 나가면 나타납니다. */
@@ -2358,6 +2363,9 @@ function gameBtns(st, nm){
   if (st === 'end') return `<div class="v2-gbtns"><a class="v2-gbtn is-light" href="${WATCH_URL}" target="_blank" rel="noopener" aria-label="${nm} 하이라이트 보기 (새 창)">하이라이트 보기</a><a class="v2-gbtn is-line" href="${WATCH_URL}" target="_blank" rel="noopener" aria-label="${nm} 다시보기 (새 창)">다시보기</a></div>`;
   return `<button type="button" class="v2-gbtn" onclick="toast('${nm} 중계 알림을 신청했습니다. (데모)')">${BELL}중계 알림 신청</button>`;
 }
+/* 클립 카드 썸네일 배지: 대회 전 '예정' · 중계 중 'LIVE'(빨간 점) · 끝나면 '다시보기' */
+const clipLabel = st => st === 'live' ? 'LIVE' : st === 'end' ? '다시보기' : '예정';
+const clipBadge = st => `<span class="bdg ${st === 'live' ? 'is-live' : st === 'end' ? 'is-vod' : ''}">${st === 'live' ? '<i></i>' : ''}${clipLabel(st)}</span>`;
 
 /* 친구 초대 방법 3단계 일러스트 (Ver.1 그림에 '가입' 장면 추가) */
 ART.signup = `<svg class="st-art" viewBox="0 0 320 200" aria-hidden="true">
@@ -2367,9 +2375,9 @@ ART.signup = `<svg class="st-art" viewBox="0 0 320 200" aria-hidden="true">
     <rect x="120" y="44" width="80" height="8" rx="4" fill="#4a4a4a"/>
     <rect x="120" y="62" width="80" height="22" rx="5" fill="#2c2c2c"/><rect x="120" y="92" width="80" height="22" rx="5" fill="#2c2c2c"/>
     <rect x="120" y="122" width="80" height="24" rx="5" fill="#2c2c2c" stroke="#21c7a8" stroke-width="1.5"/>
-    <text x="128" y="138.5" font-size="11" font-weight="800" letter-spacing="1" fill="#fff">GN7K2Q</text>
+    <text x="128" y="138.5" font-size="10.5" font-weight="800" fill="#fff">링크로 접속</text>
     <path d="M184 134l4 4 7-7" fill="none" stroke="#21c7a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="120" y="156" width="80" height="22" rx="11" fill="#ff4600"/><text x="160" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">가입하기</text>
+    <rect x="120" y="156" width="80" height="22" rx="11" fill="#ff4600"/><text x="160" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">회원가입</text>
     <circle cx="70" cy="100" r="26" fill="#21c7a8"/>${avatarSil(70, 102)}
     <rect x="232" y="84" width="64" height="30" rx="15" fill="rgba(255,255,255,.12)"/><text x="264" y="103.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">신규 가입</text>
   </svg>`;
@@ -2379,18 +2387,15 @@ function Promo(q = {}){
   const list = u ? invitees(u) : [];
   const n = teamCount(u);
   const [gSt, pSt, tSt] = GAME_ST[ph];
-  const post = ph === 'post' || ph === 'end';
-  const dEnd = dday(EV_END);
+  const post = ph === 'post';
   const c = ctaState();
   const liveNow = ph === 'gcg' ? ['2026 PGA 투어 옵텀 골프채널 게임스', '팀 매킬로이 vs 팀 셰플러'] : ph === 'pnc' ? ['2026 PGA 투어 챔피언스 PNC 챔피언십', '프로와 가족이 한 팀'] : null;
   const slots = slotsHTML(u, list, { mine: true, meId: u?.id });
   const jL = joinedTeam(u), two = !!jL;
   const teamCta = !u ? 'go(\'/login?next=' + CODE_NEXT + '\')' : c.act;
-  const teamLabel = ph === 'end' ? '이벤트 종료' : !u ? '초대코드 만들기' : c.done ? '응모 완료 · 내 팀 보기' : '초대 링크 공유하기';
+  const teamLabel = !u ? '초대 링크 받기' : c.done ? '응모 완료 · 내 팀 보기' : '초대 링크 공유하기';
 
-  const hero = ph === 'end'
-    ? { eye: '이벤트 종료', h1: '친구초대 이벤트가<br><em>종료되었습니다</em>', lede: '<b>참여해 주셔서 감사합니다.</b><br>당첨자는 2027.01.22(금) 발표 후 개별 안내드립니다.' }
-    : post
+  const hero = post
     ? { eye: '12월 팀 매치는 끝! 팀 꾸리기는 1월 18일까지', h1: '프로는 팀 매치!<br>우리는 <em>라운드 팀!</em>', lede: '<b>12월 팀 매치는 다시보기로, 나만의 팀은 1월 18일까지!</b><br>친구 3명이 가입하면 4인 라운드권 자동 응모!' }
     : { eye: '', h1: '프로는 팀 매치!<br>우리는 <em>라운드 팀!</em>', lede: '<b>12월 팀 매치 중계 보고, 나만의 팀을 꾸려 보세요.</b><br>친구 3명이 가입하면 4인 라운드권 자동 응모!' };
 
@@ -2409,15 +2414,15 @@ function Promo(q = {}){
       </div>
       <div class="v3-copy">
         <img class="logo-wide" src="assets/hero/gcg-logo-wide.png" alt="Optum Golf Channel Games" width="1248" height="444">
-        <p class="v3-badge"><span>이벤트 기간</span><span>2026.12.14(월) ~ 2027.01.18(월)</span>${ph !== 'end' ? `<i aria-hidden="true"></i><span>마감 ${dEnd > 0 ? `D-${dEnd}` : dEnd === 0 ? 'D-DAY' : '종료'}</span>` : ''}</p>
+        <p class="v3-badge"><span>이벤트 기간</span><span>2026.12.14(월) ~ 2027.01.18(월)</span></p>
         ${hero.eye ? `<p class="v3-eye">${hero.eye}</p>` : ''}
         <h1 class="v3-h1" id="evTitle">${hero.h1}</h1>
         <p class="v3-lede">${hero.lede}</p>
-        ${ph !== 'end' ? `<ol class="v3-steps" aria-label="응모 흐름">
+        <ol class="v3-steps" aria-label="응모 흐름">
           <li><b>친구 3명</b><span>신규 가입</span></li>
           <li><b>4명 팀</b><span>완성</span></li>
           <li class="is-goal"><b>4인 라운드권</b><span>3팀 추첨</span></li>
-        </ol>` : ''}
+        </ol>
         <div class="v3-act">${ctaButton('heroCta', '친구 초대하고 라운드 가자')}<p class="cta-help">${c.help}</p></div>
       </div>
     </div></section>
@@ -2435,10 +2440,10 @@ function Promo(q = {}){
         <div class="v2-team-l">
           ${u?.dissolved ? '<p class="v2-team-tag is-off">해체된 팀 · 라운드권 응모 취소</p>' : two ? '<p class="v2-team-tag">내가 만든 팀 · 대표</p>' : ''}
           <div class="lt-head"><h3>내 팀 현황</h3><p class="lt-count"><b>${u?.dissolved ? '-' : n}</b>/${TEAM_SIZE}명</p></div>
-          <p class="v2-team-msg">${ph === 'end' ? '이벤트가 종료되었습니다.' : u?.dissolved ? '팀원이 탈퇴해 내 팀이 해체되었습니다.' : TEAM_MSG[n][0]}</p>
-          <p class="v2-team-sub">${ph === 'end' ? (u?.entered ? '우리 팀은 자동 응모되었습니다. 당첨 결과는 개별 안내합니다.' : '참여해 주셔서 감사합니다.') : u?.dissolved ? '이 팀의 라운드권 응모는 취소되어 빈자리를 채우거나 다시 응모할 수 없습니다. 남은 사람의 추가 경품 응모는 그대로 유지됩니다.' : TEAM_MSG[n][1]}</p>
-          <div class="v2-team-cta">${ph === 'end' || u?.dissolved ? `<button type="button" class="cta-pill is-off" disabled>${u?.dissolved ? '재응모 불가' : teamLabel}</button>` : `<button type="button" class="cta-pill ${c.done ? 'is-done' : ''}" onclick="${teamCta}">${teamLabel}${c.done ? '' : ARROW}</button>`}
-            ${u?.code ? `<p class="cta-help">내 코드 <b>${esc(u.code)}</b> · <a href="#/my">내 팀 현황 자세히</a></p>` : ''}</div>
+          <p class="v2-team-msg">${u?.dissolved ? '팀원이 탈퇴해 내 팀이 해체되었습니다.' : TEAM_MSG[n][0]}</p>
+          <p class="v2-team-sub">${u?.dissolved ? '이 팀의 라운드권 응모는 취소되어 빈자리를 채우거나 다시 응모할 수 없습니다. 남은 사람의 추가 경품 응모는 그대로 유지됩니다.' : TEAM_MSG[n][1]}</p>
+          <div class="v2-team-cta">${u?.dissolved ? `<button type="button" class="cta-pill is-off" disabled>재응모 불가</button>` : `<button type="button" class="cta-pill ${c.done ? 'is-done' : ''}" onclick="${teamCta}">${teamLabel}${c.done ? '' : ARROW}</button>`}
+            ${u?.code ? `<p class="cta-help"><a href="#/my">내 팀 현황 자세히</a></p>` : ''}</div>
         </div>
         <ul class="v2-slots" aria-label="내 팀 ${n}/${TEAM_SIZE}명">${slots}</ul>
       </div>
@@ -2447,51 +2452,56 @@ function Promo(q = {}){
       <div class="v2-blk">
         <h3 class="v2-blk-h">이벤트 참여 방법</h3>
         <ol class="v2-steps">
-          <li><p class="no">STEP 1</p>${ART.code}<div class="bd"><h4>초대코드 <em>발급</em></h4><p>로그인 후 나의 초대코드를 발급받으세요</p></div></li>
+          <li><p class="no">STEP 1</p>${ART.code}<div class="bd"><h4>초대 링크 <em>받기</em></h4><p>로그인하면 나만의 초대 링크를 바로 받을 수 있어요</p></div></li>
           <li><p class="no">STEP 2</p>${ART.share}<div class="bd"><h4>친구 <em>초대</em></h4><p>함께 라운드 가고 싶은 친구에게 초대 링크를 공유하세요.</p></div></li>
-          <li><p class="no">STEP 3</p>${ART.signup}<div class="bd"><h4>초대받은 친구 <em>회원가입</em></h4><p>초대받은 친구가 초대코드를 통해 신규 가입하면 초대 완료</p><p class="v2-fn">신규 회원만 인정 (기존 회원, 탈퇴 후 재가입, 본인 명의 중복 가입 불가)</p></div></li>
-          <li><p class="no">STEP 4</p>${ART.team}<div class="bd"><h4>4명 완성시, <em>라운드권 자동 응모</em></h4><p>친구 3명이 가입하면 4인 라운드권에 자동 응모됩니다</p><p class="v2-fn">응모 후 초대코드는 마감</p></div></li>
+          <li><p class="no">STEP 3</p>${ART.signup}<div class="bd"><h4>초대받은 친구 <em>회원가입</em></h4><p>초대받은 친구가 초대 링크로 신규 가입하면 초대 완료</p><p class="v2-fn">신규 회원만 인정 (기존 회원, 탈퇴 후 재가입, 본인 명의 중복 가입 불가) · 링크 없이 가입하면 참여로 인정되지 않음</p></div></li>
+          <li><p class="no">STEP 4</p>${ART.team}<div class="bd"><h4>4명 완성시, <em>라운드권 자동 응모</em></h4><p>친구 3명이 가입하면 4인 라운드권에 자동 응모됩니다</p><p class="v2-fn">응모 후 초대 링크는 마감</p></div></li>
         </ol>
       </div>
 
-      ${ph !== 'end' ? `<div class="v2-two" aria-labelledby="twoH">
+      <div class="v2-two" aria-labelledby="twoH">
         <div class="tx"><p class="v2-team-tag">최대 2개 팀</p><h3 id="twoH">초대받아 가입했다면, <em>나도 팀 대표가 될 수 있어요</em></h3><p>${TWO_TEAM_COPY}</p><p class="prize-rule">${PRIZE_RULE}</p></div>
         <ol class="dia" aria-label="2개 팀 구성 예시">
           <li><span class="k">팀원으로 참여</span><b>초대받아 합류한 팀</b><span class="dots" aria-hidden="true"><i class="l"></i><i class="me"></i><i></i><i></i></span><small>친구 팀의 팀원으로 응모</small></li>
           <li class="plus" aria-hidden="true">+</li>
-          <li><span class="k">대표로 참여</span><b>내가 만든 팀</b><span class="dots" aria-hidden="true"><i class="me l"></i><i></i><i></i><i></i></span><small>내 초대코드로 친구 3명 초대</small></li>
+          <li><span class="k">대표로 참여</span><b>내가 만든 팀</b><span class="dots" aria-hidden="true"><i class="me l"></i><i></i><i></i><i></i></span><small>내 초대 링크로 친구 3명 초대</small></li>
         </ol>
-      </div>` : ''}
+      </div>
 
       <div class="v2-blk">
         <h3 class="v2-blk-h">참여자별 응모 혜택</h3>
         <table class="v2-rule">
           <colgroup><col class="c1"><col><col></colgroup>
-          <thead><tr><th scope="col"><span class="sr-only">구분</span></th><th scope="col">초대코드를 만든 사람<small>팀 대표자</small></th><th scope="col">초대코드로 가입한 친구<small>팀원 3명</small></th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">구분</span></th><th scope="col">초대 링크를 만든 사람<small>팀 대표자</small></th><th scope="col">초대 링크로 가입한 친구<small>팀원 3명</small></th></tr></thead>
           <tbody>
-            <tr><th scope="row">추가 경품<small>관람권 · 드라이버 커버 · 골프공</small></th><td><b class="ok">자동 응모</b>초대코드를 만들면 응모</td><td><b class="ok">자동 응모</b>가입을 마치면 바로 응모</td></tr>
+            <tr><th scope="row">추가 경품<small>관람권 · 드라이버 커버 · 골프공</small></th><td><b class="ok">자동 응모</b>초대 링크를 받으면 응모</td><td><b class="ok">자동 응모</b>가입을 마치면 바로 응모</td></tr>
             <tr><th scope="row">4인 라운드권<small>3팀</small></th><td><b class="ok">팀 완성 시 응모</b>당첨되면 대표자에게 지급</td><td><b>대표자 팀으로 함께</b>당첨되면 4명이 함께 라운드</td></tr>
             <tr class="is-bonus"><th scope="row">팀 완성 혜택</th><td colspan="2"><b>4명이 모이면 팀원 모두의 추가 경품 당첨 확률 2배</b></td></tr>
-            <tr><th scope="row">새 팀 만들기<small>1인 최대 2개 팀</small></th><td><b>초대받아 가입한 친구도 대표자로</b>나만의 초대코드로 새 팀을 꾸릴 수 있어요</td><td><b class="ok">2개 팀 모두 응모</b>합류한 팀 + 내가 만든 팀</td></tr>
+            <tr><th scope="row">새 팀 만들기<small>1인 최대 2개 팀</small></th><td><b>초대받아 가입한 친구도 대표자로</b>나만의 초대 링크로 새 팀을 꾸릴 수 있어요</td><td><b class="ok">2개 팀 모두 응모</b>합류한 팀 + 내가 만든 팀</td></tr>
             <tr><th scope="row">중복 당첨<small>당첨 기준</small></th><td colspan="2"><b>경품은 1인 1개만</b>라운드권과 개별 경품은 중복 당첨되지 않으며, 내가 속한 두 팀이 함께 라운드권에 당첨되지는 않습니다.</td></tr>
             <tr><th scope="row">탈퇴 시<small>팀 해체</small></th><td colspan="2"><b>팀이 해체되고 라운드권 응모가 취소돼요</b>팀 대표든 팀원이든 한 명이라도 탈퇴하면 그 팀은 해체되어 라운드권 응모가 취소되며, 빈자리를 채우거나 다시 응모할 수 없습니다. 남은 사람의 추가 경품 응모는 그대로 유지됩니다.</td></tr>
           </tbody>
         </table>
       </div>
-      ${ph !== 'end' ? `<div class="v2-center">${ctaButton('', '나의 초대코드 발급하기')}</div>` : ''}
+      <div class="v2-center">${ctaButton('', '나의 초대 링크 받기')}</div>
     </div></section>
 
     <section class="p-sec is-alt" id="games" aria-labelledby="gmTitle"><div class="wrap">
-      <div class="p-head v2-head"><p class="v2-eyebrow">${ph === 'end' ? '대회 다시보기' : ph === 'post' ? '12월 대회 다시보기 · 1월 팀 컵 예정' : '이후 대회 정보'}</p><h2 id="gmTitle">${ph === 'end' ? '프로들의 팀 매치, 다시보기로 만나세요' : ph === 'post' ? '12월 팀 매치는 다시보기로, 1월엔 팀 컵!' : '프로들은 팀 매치, 우리는 라운드 팀!'}</h2><p>2027년에도 계속되는 골프 빅매치, SPOTV NOW Golf와 함께!</p></div>
+      <div class="p-head v2-head"><p class="v2-eyebrow">${post ? '12월 대회 다시보기 · 1월 팀 컵 예정' : '이후 대회 정보'}</p><h2 id="gmTitle">${post ? '12월 팀 매치는 다시보기로, 1월엔 팀 컵!' : '프로들은 팀 매치, 우리는 라운드 팀!'}</h2><p>2027년에도 계속되는 골프 빅매치, SPOTV NOW Golf와 함께!</p></div>
       ${post ? `<div class="v2-video" role="img" aria-label="PGA 프로모 영상 자리, 추후 삽입">
         <img src="assets/kv-golf-channel-games.jpg" alt="" width="1280" height="720" loading="lazy">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
         <span class="lbl">PGA 프로모 영상 · 추후 삽입</span>
       </div>` : ''}
-      <ul class="v2-sched">
-        <li><p class="d"><b>12.17 (목)</b><span>오전 9시 (예정)</span></p><p class="t"><b>2026 옵텀 골프채널 게임스</b><span>SPOTV NOW Golf 생중계</span></p>${gameBtns(gSt, '옵텀 골프채널 게임스')}</li>
-        <li><p class="d"><b>12.21 (월)</b><span>오전 2시 (예정)</span></p><p class="t"><b>2026 PGA투어 챔피언스 PNC 챔피언십</b><span>SPOTV NOW Golf 생중계</span></p>${gameBtns(pSt, 'PNC 챔피언십')}</li>
-        <li><p class="d"><b>1.15 (금) ~ 17 (일)</b><span>시간 추후 반영</span></p><p class="t"><b>2027 DP월드투어 팀 컵</b><span>SPOTV NOW Golf 생중계 (예정)</span></p>${gameBtns(tSt, 'DP월드투어 팀 컵')}</li>
+      <ul class="v2-clips" aria-label="이후 대회 일정">${[
+        { st: gSt, nm: '옵텀 골프채널 게임스', d: '12.17 (목) · 오전 9시 (예정)', t: '2026 옵텀 골프채널 게임스', s: 'SPOTV NOW Golf 생중계', th: '<img src="assets/kv-golf-channel-games.jpg" alt="" width="1280" height="720" loading="lazy">' },
+        { st: pSt, nm: 'PNC 챔피언십', d: '12.21 (월) · 오전 2시 (예정)', t: '2026 PGA투어 챔피언스 PNC 챔피언십', s: 'SPOTV NOW Golf 생중계', th: '<img src="assets/kv-pga-tour.jpg" alt="" width="1280" height="720" loading="lazy" style="object-position:50% 30%">' },
+        { st: tSt, nm: 'DP월드투어 팀 컵', d: '1.15 (금) ~ 17 (일) · 시간 추후 반영', t: '2027 DP월드투어 팀 컵', s: 'SPOTV NOW Golf 생중계 (예정)', made: true, th: '<img src="assets/tour-dpwt.png" alt="" width="180" height="60" loading="lazy"><b>TEAM CUP</b><span>2027 · JAN 15–17</span>' }
+      ].map(g => `
+        <li class="v2-clip">
+          <div class="th ${g.made ? 'is-made' : ''}" aria-hidden="true">${g.th}${clipBadge(g.st)}</div>
+          <div class="bd"><p class="d"><span class="sr-only">${clipLabel(g.st)} · </span>${g.d}</p><h3 class="t">${g.t}</h3><p class="s">${g.s}</p><div class="act">${gameBtns(g.st, g.nm)}</div></div>
+        </li>`).join('')}
       </ul>
       <div class="v2-games">
         <article class="v2-game">
@@ -2529,7 +2539,7 @@ function Promo(q = {}){
         </article>
       </div>
       <p class="src-note">세계 랭킹은 OWGR ${OWGR_DATE} 기준. 선수 사진은 PGA TOUR · LPGA 공식 프로필(사용 허락 확인 필요). 중계 시간은 예정이며 바뀔 수 있습니다.</p>
-      ${ph !== 'end' ? `<div class="v2-band"><p>프로들의 팀 매치도 즐기고<br><em>친구들과 함께 라운드도 떠나자!</em></p>${ctaButton('', '친구 초대하고 팀 꾸리기')}</div>` : ''}
+      <div class="v2-band"><p>프로들의 팀 매치도 즐기고<br><em>친구들과 함께 라운드도 떠나자!</em></p>${ctaButton('', '친구 초대하고 팀 꾸리기')}</div>
     </div></section>
 
     <section class="p-sec" id="notice" aria-labelledby="ntTitle"><div class="wrap">
@@ -2537,18 +2547,20 @@ function Promo(q = {}){
         <summary><h2 id="ntTitle">유의사항</h2><span class="pm" aria-hidden="true"></span></summary>
         <ul class="notice">
           <li>이벤트 기간: 2026.12.14(월) ~ 2027.01.18(월)</li>
-          <li>초대코드를 만든 사람과 그 초대코드로 신규 가입한 사람은 모두 추가 경품(롯데시네마 관람권, PGA 투어 드라이버 커버, 볼빅 골프공)에 자동 응모됩니다.</li>
-          <li>초대코드를 만든 사람(대표자)을 포함해 4명이 한 팀이 되면 4인 라운드권에 자동 응모됩니다. 라운드권은 대표자에게 지급되며 대표자 팀 4명이 함께 이용합니다.</li>
+          <li>이벤트는 웹(PC · 모바일 웹)에서만 참여할 수 있으며, SPOTV NOW Golf 앱에서는 참여할 수 없습니다.</li>
+          <li>초대 링크를 만든 사람과 그 초대 링크로 신규 가입한 사람은 모두 추가 경품(롯데시네마 관람권, PGA 투어 드라이버 커버, 볼빅 골프공)에 자동 응모됩니다.</li>
+          <li>초대 링크를 만든 사람(대표자)을 포함해 4명이 한 팀이 되면 4인 라운드권에 자동 응모됩니다. 라운드권은 대표자에게 지급되며 대표자 팀 4명이 함께 이용합니다.</li>
           <li>4명 팀을 완성하면 팀원 모두의 추가 경품 당첨 확률이 2배가 됩니다.</li>
-          <li>친구의 초대로 가입한 회원도 나만의 초대코드를 만들어 새 팀을 꾸릴 수 있습니다. 1인 최대 2개 팀(합류한 팀 1개 + 내가 만든 팀 1개)까지 구성할 수 있으며, 2개 팀 모두 경품에 응모됩니다.</li>
-          <li>초대는 1인당 최대 3명까지 가능합니다. 초대코드로 3명이 가입을 마치면 해당 초대코드는 마감되어 더 이상 사용할 수 없습니다.</li>
-          <li>초대받은 친구가 초대 링크(또는 초대코드)로 신규 회원 가입을 마쳐야 팀원으로 인정됩니다. 기존 회원, 탈퇴 후 재가입, 본인 명의 중복 가입은 인정되지 않습니다.</li>
-          <li>마감되었거나 만료된 초대코드로 접속해도 회원 가입은 할 수 있으며, 이 경우 팀원으로 반영되지 않습니다.</li>
+          <li>친구의 초대 링크로 가입한 회원도 나만의 초대 링크를 받아 새 팀을 꾸릴 수 있습니다. 1인 최대 2개 팀(합류한 팀 1개 + 내가 만든 팀 1개)까지 구성할 수 있으며, 2개 팀 모두 경품에 응모됩니다.</li>
+          <li>초대는 1인당 최대 3명까지 가능합니다. 초대 링크로 3명이 가입을 마치면 해당 초대 링크는 마감되어 더 이상 사용할 수 없습니다.</li>
+          <li>초대받은 친구가 초대 링크를 통해 신규 회원 가입을 마쳐야 팀원으로 인정됩니다. 링크 없이 가입하면 이벤트 참여로 인정되지 않습니다. 기존 회원, 탈퇴 후 재가입, 본인 명의 중복 가입도 인정되지 않습니다.</li>
+          <li>초대 링크로 가입할 때는 이메일 회원가입만 할 수 있으며, 간편(소셜) 가입은 지원하지 않습니다.</li>
+          <li>마감되었거나 사용 기간이 끝난 초대 링크로 접속해도 회원 가입은 할 수 있으며, 이 경우 팀원으로 반영되지 않고 일반 회원으로 가입됩니다.</li>
           <li>라운드 경품은 3팀(서산수CC 1팀, 파인비치 1팀, 군산CC 1팀)에게 드립니다. 파인비치 당첨 팀에게는 파인비치 호텔 숙박 50% 할인 혜택이 제공됩니다.</li>
           <li>경품은 1인 1개만 받을 수 있으며, 라운드권과 개별 경품은 중복 당첨되지 않습니다. 2개 팀에 속한 경우에도 두 팀이 함께 라운드권에 당첨되지는 않습니다.</li>
-          <li>팀 대표(초대코드를 만든 사람) 또는 팀원이 탈퇴하면 해당 팀은 해체되며, 그 팀의 4인 라운드권 응모는 취소됩니다. 해체된 팀은 빈자리를 채우거나 다시 응모할 수 없고, 해체된 팀의 초대코드로는 더 이상 팀원이 될 수 없습니다.</li>
+          <li>팀 대표(초대 링크를 만든 사람) 또는 팀원이 탈퇴하면 해당 팀은 해체되며, 그 팀의 4인 라운드권 응모는 취소됩니다. 해체된 팀은 빈자리를 채우거나 다시 응모할 수 없고, 해체된 팀의 초대 링크로는 더 이상 팀원이 될 수 없습니다.</li>
           <li>팀이 해체되어도 탈퇴하지 않은 대표자와 팀원의 추가 경품 응모는 그대로 유지됩니다. 탈퇴한 사람의 응모는 모두 취소됩니다.</li>
-          <li>해체된 팀의 팀원도 나만의 초대코드로 새 팀을 만들어 계속 참여할 수 있습니다.</li>
+          <li>해체된 팀의 팀원도 나만의 초대 링크로 새 팀을 만들어 계속 참여할 수 있습니다.</li>
           <li>응모 마감 이후(당첨자 발표 전후 모두) 탈퇴하면 당첨이 취소됩니다.</li>
           <li>당첨자는 2027.01.22(금) 발표 후 개별 안내합니다. 부정 참여가 확인되면 당첨이 취소될 수 있습니다.</li>
           <li>롯데시네마 관람권은 당첨자에게 모바일 관람권 번호(난수번호)를 문자(SMS)로 보내 드립니다. 우편으로는 발송하지 않습니다.</li>
@@ -2559,11 +2571,8 @@ function Promo(q = {}){
     </div></section>
   </main>
   ${footer()}
-  ${ph !== 'end' ? `<div class="dock" id="dock" inert><div class="wrap dock-in">
-    <div class="dock-team"><span class="pips" aria-hidden="true">${Array.from({ length: TEAM_SIZE }, (_, i) => `<i class="${i < n ? (i === 0 ? 'me' : 'f') : ''}"></i>`).join('')}</span><p><b>${u?.dissolved ? '내 팀 해체 · 재응모 불가' : `내 팀 ${n}/${TEAM_SIZE}명`}</b> · 01.18(월) 마감 ${dEnd > 0 ? `D-${dEnd}` : 'D-DAY'}</p></div>
-    ${ctaButton('', u ? (u.code ? '초대코드 공유하기' : '초대코드 만들기') : '초대코드 만들기')}
-  </div></div>` : ''}`;
-  return { html, dock: ph !== 'end', after: () => {
+  <div class="dock" id="dock" inert><div class="wrap dock-in">${ctaButton('', '친구 초대하고 라운드 가자')}</div></div>`;
+  return { html, dock: true, after: () => {
     setupDock(); setupSpy();
     if (q.code){ history.replaceState(null, '', location.href.split('#')[0] + '#/'); if (me()) openCode(); }
     if (q.sec){ const el = document.getElementById(q.sec); el && requestAnimationFrame(() => { const top = document.querySelector('.subnav')?.getBoundingClientRect().bottom || 0; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - top); }); }
@@ -2572,14 +2581,10 @@ function Promo(q = {}){
 function avatarIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>'; }
 
 /* =========================================================
-   Screen 2. Login (LoginPanel) - app vs web login
+   Screen 2. Login (LoginPanel) - 웹 로그인만 (12.02 리뷰: 앱으로는 이벤트 참여 불가, 앱 로그인 제거)
    ========================================================= */
 function Login(q){
   const next = q.next || '/my';
-  const mode = db.loginMode;
-  const appBlock = `
-    <button type="button" class="sng-auth-btn" onclick="appLogin('${esc(next)}')">SPOTV NOW Golf 앱으로 로그인</button>
-    <p class="help" style="text-align:center">앱에서 인증한 뒤 이 페이지로 돌아옵니다.</p>`;
   const webBlock = `
     <form class="sng-form is-panel" style="width:100%" onsubmit="return webLogin(event,'${esc(next)}')" oninput="loginValid(this)" novalidate>
       <div>
@@ -2610,10 +2615,8 @@ function Login(q){
       <div class="sng-form is-panel">
         <div class="sng-login-logo">${wordmark()}</div>
         <h1 class="login-title">로그인</h1>
-        <p class="login-desc">로그인하면 나만의 초대코드가 바로 발급됩니다.<br>계정이 없다면 회원가입 후 바로 시작할 수 있어요.</p>
-        ${mode !== 'web' ? appBlock : ''}
-        ${mode === 'both' ? '<p class="or">또는 웹에서 로그인</p>' : ''}
-        ${mode !== 'app' ? webBlock : ''}
+        <p class="login-desc">로그인하면 나만의 초대 링크를 바로 받을 수 있어요.<br>계정이 없다면 회원가입 후 바로 시작할 수 있어요.</p>
+        ${webBlock}
         <button type="button" class="sng-cta sng-cta-outline" onclick="go('/signup?next=${encodeURIComponent(next)}')">회원가입</button>
       </div>
     </div>
@@ -2642,21 +2645,18 @@ function webLogin(e, next){
   db.savedEmail = f.saveEmail.checked ? email : '';
   db.session = u.id; save(); toast(`${maskName(u.name)} 님, 환영합니다.`); go(next); return false;
 }
-function appLogin(next){
-  modal({ title: '앱 인증', body: `<div><div class="spinner" aria-hidden="true"></div><p>SPOTV NOW Golf 앱에서 인증하고 있습니다.</p><p class="help" style="margin-top:var(--space-2)">실서비스: 딥링크로 앱 실행 → 앱 로그인 → 토큰과 함께 웹으로 복귀. 앱이 없으면 스토어로 이동합니다.</p></div>`,
-          buttons: [{ label: '취소', onclick: 'closeModal()' }], id: 'appAuth' });
-  setTimeout(() => {
-    if (!document.getElementById('appAuth')) return;
-    let u = db.users.find(x => x.via === 'app-demo');
-    if (!u) u = createUser({ name: '앱회원', email: 'app.member@demo', pw: null, phone: '', via: 'app-demo' });
-    db.session = u.id; save(); closeModal(); toast('앱 인증이 완료되었습니다. (데모 계정)'); go(next);
-  }, 1600);
+/* 데모 도구 전용: 데모 계정(앱회원)으로 바로 로그인합니다. 화면에는 앱 로그인 버튼이 없습니다. */
+function demoLogin(next){
+  const p = parse().path; next = next || (p === '/login' || p === '/signup' ? '/' : p);
+  let u = db.users.find(x => x.via === 'app-demo');
+  if (!u) u = createUser({ name: '앱회원', email: 'app.member@demo', pw: null, phone: '', via: 'app-demo' });
+  db.session = u.id; save(); closeModal(); toast('데모 계정으로 로그인했습니다.'); go(next);
 }
 
 /* =========================================================
    Screen 3. Signup (top bar + 392px column, 3 steps)
    ========================================================= */
-let su = null; // { step, terms:{tos,privacy,mkt}, data:{}, ref, next, result }
+let su = null; // { step, terms:{tos,privacy,mkt}, data:{}, entry:{code,state}, sim, next, result }
 const TERMS = [['tos', '이용약관', true], ['privacy', '개인정보 수집·이용', true], ['mkt', '이벤트·마케팅 정보 수신', false]];
 function stepper(n){
   const names = ['약관 동의', '정보 입력', '가입 완료'];
@@ -2665,9 +2665,10 @@ function stepper(n){
 function Signup(q){
   const ref = (q.ref || '').trim().toUpperCase();
   if (!su){
-    /* 링크로 넘어온 코드의 상태를 기억합니다. 유효할 때만 입력칸에 자동 입력합니다. */
+    /* 초대 링크(?ref=)로 들어온 상태를 기억합니다. 링크 없이 들어오면 이벤트와 무관한 일반 회원 가입입니다.
+       12.02 리뷰: 가입 화면에서 초대코드를 직접 입력하는 칸은 없앴습니다(링크로 가입한 경우만 인정). */
     const cs = codeState(ref);
-    su = { step: 1, terms: { tos: false, privacy: false, mkt: false }, data: { ref: cs.state === 'valid' ? ref : '' }, entry: { code: ref, state: cs.state }, next: q.next || '/my', result: null };
+    su = { step: 1, terms: { tos: false, privacy: false, mkt: false }, data: {}, entry: { code: ref, state: cs.state }, sim: null, next: q.next || '/my', result: null };
   }
   const html = `
   <header class="sng-topbar site-topbar"><div class="wrap">${wordmark()}<a class="text-link" href="#/login">로그인</a></div></header>
@@ -2675,12 +2676,13 @@ function Signup(q){
   return { html, after: signupAfter };
 }
 function rerenderSignup(){ document.getElementById('suCol').innerHTML = signupStep(); window.scrollTo(0, 0); signupAfter(); document.querySelector('#suCol h1')?.focus(); }
-function signupAfter(){ if (su.step === 1) termsSync(); if (su.step === 2){ const f = document.getElementById('suForm'); checkRef(f.ref); signupValid(f); } }
-/* 링크로 들어온 초대코드 안내: 유효 / 마감 / 만료 / 잘못된 코드. 어떤 경우에도 가입은 계속할 수 있습니다. */
+function signupAfter(){ if (su.step === 1) termsSync(); if (su.step === 2) signupValid(document.getElementById('suForm')); }
+const CHECK_IC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21c7a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+/* 초대 링크로 들어온 경우의 안내: 유효 / 마감 / 만료 / 해체 / 확인 불가. 어떤 경우에도 가입은 계속할 수 있습니다. */
 function inviteBlock(){
   const code = su.entry.code; if (!code) return '';
   const cs = codeState(code);
-  const ownHint = `<p>가입 후 <b>나만의 초대코드</b>를 만들어 친구 3명과 직접 팀을 꾸릴 수 있습니다.</p>`;
+  const ownHint = `<p>가입 후 <b>나만의 초대 링크</b>를 받아 친구 3명과 직접 팀을 꾸릴 수 있습니다.</p>`;
   const u = me();
   const loggedIn = u ? `<p class="note">현재 <b>${esc(maskName(u.name))}</b> 님으로 로그인되어 있습니다. 기존 회원은 팀원으로 인정되지 않으며, 새로 가입하면 새 계정으로 로그인됩니다.</p>` : '';
   if (cs.state === 'valid'){
@@ -2691,37 +2693,44 @@ function inviteBlock(){
       <p class="lead">SPOTV NOW Golf에 가입하고 친구와 함께 4인 라운드권에 도전하세요.</p>
       ${teamSlots(r, list, { me: 'next' })}
       <p>가입을 마치면 <b>${esc(maskName(r.name))} 님 팀의 ${list.length + 2}번째 팀원</b>이 됩니다.</p>
-      <p class="inv-code"><span>초대코드 자동 적용</span><b>${esc(r.code)}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21c7a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></b></p>
+      <div class="inv-via"><p><span>가입 방법</span><b>이메일 회원가입${CHECK_IC}</b></p><small>초대 링크로는 이메일 회원가입만 할 수 있어요. 간편(소셜) 가입은 이번 이벤트에서 지원하지 않습니다.</small></div>
     </section>`;
   }
+  const nm = esc(maskName(cs.user?.name));
+  const normal = '회원 가입은 계속할 수 있지만, 이벤트 참여로 인정되지 않고 일반 회원으로 가입됩니다.';
   const msg = {
-    ended: ['친구초대 이벤트가 종료되었습니다', `이벤트 기간(~2027.01.18)이 끝나 초대코드 <b>${esc(code)}</b>는 팀원으로 반영되지 않습니다. 일반 회원 가입은 계속할 수 있습니다.`],
-    dissolved: ['해체된 팀의 초대코드입니다', `팀 구성원의 탈퇴로 초대코드 <b>${esc(code)}</b>의 팀이 해체되었습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
-    closed: ['이미 마감된 초대코드입니다', `${esc(maskName(cs.user?.name))} 님의 팀은 4명이 모두 모여 초대코드 <b>${esc(code)}</b>가 마감되었습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
-    expired: ['사용 기간이 끝난 초대코드입니다', `초대코드 <b>${esc(code)}</b>는 사용 기간이 끝나 팀원으로 반영되지 않습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`],
-    invalid: ['확인되지 않는 초대코드입니다', `링크의 초대코드 <b>${esc(code)}</b>를 찾을 수 없습니다. 코드 없이 일반 회원 가입을 계속할 수 있습니다.`]
+    dissolved: ['해체된 팀의 초대 링크입니다', `팀 구성원의 탈퇴로 ${nm} 님의 팀이 해체되었습니다. ${normal}`],
+    closed: ['이미 마감된 초대 링크입니다', `${nm} 님의 팀은 4명이 모두 모여 초대 링크가 마감되었습니다. ${normal}`],
+    expired: ['사용 기간이 끝난 초대 링크입니다', `이 초대 링크는 사용 기간이 끝났습니다. ${normal}`],
+    invalid: ['확인되지 않는 초대 링크입니다', `링크 주소를 확인할 수 없습니다. ${normal}`]
   }[cs.state];
   if (!msg) return loggedIn;
-  return `${loggedIn}<section class="inv is-off" role="status"><h2>${msg[0]}</h2><p>${msg[1]}</p>${cs.state === 'ended' ? '' : ownHint}</section>`;
+  return `${loggedIn}<section class="inv is-off" role="status"><h2>${msg[0]}</h2><p>${msg[1]}</p>${ownHint}</section>`;
 }
-/* 초대받은 친구에게 보여 주는 가입 혜택 (회의 11.26: 가입 화면에 혜택 안내 섹션 추가) */
-function benefitsBlock(){
-  return `<section class="v2-bnf" aria-labelledby="bnfH">
-    <h2 id="bnfH">가입하면 이런 혜택이 있어요</h2>
-    <ul>
-      <li><span class="v2-tag">가입 즉시</span><p><b>추가 경품 자동 응모</b>롯데시네마 관람권 · PGA 투어 드라이버 커버 · 볼빅 골프공</p></li>
-      <li><span class="v2-tag is-line">팀 완성</span><p><b>4인 라운드권 응모</b>4명이 모이면 서산수CC · 파인비치 · 군산CC 라운드권 추첨, 팀원 모두 추가 경품 당첨 확률 2배</p></li>
-      <li><span class="v2-tag is-line">중계 시청</span><p><b>골프 중계를 한곳에서</b>PGA 투어 · LPGA · DP 월드투어 · LET 생중계부터 하이라이트, 다시보기까지</p></li>
-      <li><span class="v2-tag is-line">내 팀도</span><p><b>나도 팀 대표가 될 수 있어요</b>가입 후 나만의 초대코드를 만들어 친구 3명과 새 팀을 꾸릴 수 있습니다. 최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.</p></li>
-    </ul>
-  </section>`;
+/* 가입 완료 시점에 다시 확인한 링크 상태별 한 줄 안내 (12.02 리뷰: 이벤트 정보 블록 없이 짧게) */
+function doneStatus(r){
+  const nm = r.refName ? `${esc(maskName(r.refName))} 님 팀이` : '팀이';
+  if (r.refState === 'valid'){
+    const L = db.users.find(x => x.id === r.referrerId);
+    return `<p class="done-st" role="status"><b><em>${esc(maskName(L?.name))}</em> 님 팀에 합류했어요</b>${L?.entered ? '<span>4명이 모두 모여 팀이 4인 라운드권에 자동 응모되었어요.</span>' : ''}</p>`;
+  }
+  /* changed: 들어올 때는 유효했는데 가입하는 사이 상태가 바뀐 경우 */
+  const w = r.changed ? '가입하는 사이 ' : '';
+  const why = {
+    closed: `${w}${nm} 4명으로 마감되어 팀원으로 반영되지 않았어요`,
+    expired: `${w}초대 링크의 사용 기간이 끝나 팀원으로 반영되지 않았어요`,
+    ended: '가입하는 사이 이벤트가 종료되어 팀원으로 반영되지 않았어요',
+    dissolved: `${w}${nm} 해체되어 팀원으로 반영되지 않았어요`,
+    invalid: '초대 링크를 확인할 수 없어 팀원으로 반영되지 않았어요'
+  }[r.refState];
+  if (!why) return '';
+  return `<p class="done-st is-off" role="status"><b>${why}</b><span>회원가입은 완료되었고 일반 회원으로 가입되었습니다.</span></p>`;
 }
 function signupStep(){
   const invited = inviteBlock();
   if (su.step === 1) return `
     <div class="sng-page-head"><h1 class="sng-page-title" tabindex="-1">회원 가입</h1>${stepper(1)}<p class="sng-page-desc">서비스 이용을 위해 이용약관에 동의해 주세요.</p></div>
     ${invited}
-    ${codeState(su.entry.code).state === 'valid' ? benefitsBlock() : ''}
     <div class="sng-terms" role="group" aria-label="약관 동의">
       <div class="sng-terms-all"><label class="sng-check"><input type="checkbox" id="tAll" onchange="termsAll(this.checked)"><span class="sng-check-box"></span>전체동의</label></div>
       ${TERMS.map(([k, t, req]) => `
@@ -2730,7 +2739,7 @@ function signupStep(){
         <span class="tag">${req ? '(필수)' : '(선택)'}</span>
       </div>`).join('')}
     </div>
-    <button type="button" class="sng-cta sng-cta-primary gap-l" id="tNext" onclick="su.step=2;rerenderSignup()" disabled>${codeState(su.entry.code).state === 'valid' ? '동의하고 팀 합류하기' : '다음'}</button>
+    <button type="button" class="sng-cta sng-cta-primary gap-l" id="tNext" onclick="su.step=2;rerenderSignup()" disabled>다음</button>
     ${codeState(su.entry.code).state === 'valid' ? '<p class="help" style="text-align:center">회원가입을 마치면 초대 실적이 자동 반영됩니다.</p>' : ''}`;
   if (su.step === 2){ const d = su.data; return `
     <div class="sng-page-head"><h1 class="sng-page-title" tabindex="-1">회원 가입</h1>${stepper(2)}<p class="sng-page-desc">가입 정보를 입력해 주세요.</p></div>
@@ -2744,30 +2753,19 @@ function signupStep(){
         <p class="f-help" id="suPwHelp">4자 이상 입력해 주세요. 데모 전용이므로 실제 비밀번호 사용 금지.</p></div>
       <div><label class="f-label" for="suPhone">휴대폰 번호</label><div class="sng-field"><input class="sng-input" id="suPhone" name="phone" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000" aria-describedby="suPhoneHelp" value="${esc(d.phone)}"></div>
         <p class="f-help" id="suPhoneHelp">실서비스에서는 본인인증으로 중복 가입을 막습니다.</p></div>
-      <div><label class="f-label" for="suRef">초대코드(선택)</label><div class="sng-field"><input class="sng-input code-input" id="suRef" name="ref" autocomplete="off" placeholder="GNXXXXXX" maxlength="12" aria-describedby="refHint" value="${esc(d.ref)}" oninput="checkRef(this)"></div>
-        <p class="f-msg" id="refHint" aria-live="polite"></p></div>
       <p class="form-err" id="suErr" role="alert"></p>
-      <button class="sng-cta sng-cta-primary gap-l" type="submit" id="suSubmit" disabled>가입하기</button>
+      <button class="sng-cta sng-cta-primary gap-l" type="submit" id="suSubmit" disabled>회원가입</button>
       <button class="sng-cta sng-cta-ghost" type="button" onclick="keepSignup();su.step=1;rerenderSignup()">이전</button>
     </form>`; }
+  /* 3단계 가입 완료 (12.02 리뷰): 완료 표시 + 상태 한 줄 + 버튼만. 합류한 팀 칸·2개 팀 안내 등 이벤트 정보는 빼고 짧게 */
   const r = su.result || {};
-  const ref = r.referrerId ? db.users.find(x => x.id === r.referrerId) : null;
-  const joined = ref ? `
-    <section class="inv" aria-label="합류한 팀">
-      <p class="from"><span class="avatar sm" aria-hidden="true">${esc(ref.name[0])}</span><span><b>${esc(maskName(ref.name))}</b> 님의 팀에 합류했습니다</span></p>
-      ${teamSlots(ref, invitees(ref))}
-      <p>${ref.entered ? `팀원 4명이 모두 모여 <b>${esc(maskName(ref.name))} 님의 팀이 자동 응모</b>되었습니다.` : `팀 ${invitees(ref).length + 1}/${TEAM_SIZE}명. 친구 ${MAX_INVITES - invitees(ref).length}명이 더 모이면 자동 응모됩니다.`}</p>
-    </section>` : '';
-  const skipped = { closed: '마감된 초대코드', expired: '사용 기간이 끝난 초대코드', invalid: '확인되지 않는 초대코드', ended: '이벤트가 종료된 초대코드', dissolved: '해체된 팀의 초대코드' }[r.refState];
   return `
     <div class="sng-page-head"><h1 class="sng-page-title" tabindex="-1">회원 가입</h1>${stepper(3)}<p class="sng-page-desc">회원 가입이 완료되었습니다.</p></div>
     <div class="done-mark" aria-hidden="true"><span class="sng-check-box"></span></div>
-    ${joined}
-    ${skipped ? `<p class="note">${skipped}여서 팀원으로 반영되지 않고 일반 회원으로 가입되었습니다.</p>` : ''}
-    ${phase() === 'end' ? `<button type="button" class="sng-cta sng-cta-primary gap-l" onclick="su=null;window.open(WATCH_URL,'_blank')">SPOTV NOW Golf 중계 보기</button>` : `
-    ${ref ? '<p class="note">가입과 함께 <b>추가 경품에 자동 응모</b>되었습니다.</p>' : ''}
-    <section class="inv is-off" aria-labelledby="ownTitle"><h2 id="ownTitle">나도 팀 대표가 되어 보세요</h2><p>${ref ? '방금 합류한 팀과 별도로, ' : ''}나만의 초대코드를 만들어 친구 3명과 새 팀을 꾸릴 수 있습니다. ${ref ? '최대 2개 팀까지 구성할 수 있고, 2개 팀 모두 경품에 응모됩니다.' : '친구 3명이 가입하면 4인 라운드권에 자동 응모됩니다.'}</p></section>
-    <button type="button" class="sng-cta sng-cta-primary gap-l" onclick="su=null;go('/?code=1')">나도 초대코드 만들기</button>`}
+    ${doneStatus(r)}
+    ${r.refState === 'ended'
+      ? `<button type="button" class="sng-cta sng-cta-primary gap-l" onclick="su=null;window.open(WATCH_URL,'_blank')">더 많은 골프 콘텐츠 보러가기</button>`
+      : `<button type="button" class="sng-cta sng-cta-primary gap-l" onclick="su=null;go('/?code=1')">나만의 초대 링크 받기</button>`}
     <button type="button" class="sng-cta sng-cta-ghost" onclick="su=null;go('/')">이벤트 안내 보기</button>`;
 }
 function termsSync(){
@@ -2779,20 +2777,8 @@ function termsSync(){
 function termsAll(on){ TERMS.forEach(([k]) => su.terms[k] = on); document.querySelectorAll('[data-term]').forEach(i => i.checked = on); termsSync(); }
 function termOne(k, on){ su.terms[k] = on; termsSync(); }
 function termText(t){ alertModal(t, `${t} 전문은 실서비스에서 연결됩니다.`); }
-function keepSignup(){ const f = document.getElementById('suForm'); if (!f) return; su.data = { name: f.name.value, email: f.email.value, phone: f.phone.value, ref: f.ref.value }; }
-function checkRef(el){
-  const v = el.value.trim().toUpperCase(); const h = document.getElementById('refHint');
-  h.className = 'f-msg';
-  if (!v){ h.textContent = ''; signupValid(el.form); return; }
-  const cs = codeState(v);
-  if (cs.state === 'valid'){ h.classList.add('ok'); h.textContent = `확인되었습니다. ${maskName(cs.user.name)} 님의 팀(현재 ${invitees(cs.user).length + 1}/${TEAM_SIZE}명)에 합류합니다.`; }
-  else {
-    h.classList.add('err');
-    h.textContent = { closed: '이미 마감된 초대코드입니다.', expired: '사용 기간이 끝난 초대코드입니다.', invalid: '확인되지 않는 초대코드입니다.', ended: '이벤트가 종료되었습니다.', dissolved: '해체된 팀의 초대코드입니다.' }[cs.state] + ' 코드 없이 일반 회원으로 가입됩니다.';
-  }
-  signupValid(el.form);
-}
-/* 초대코드는 가입 조건이 아닙니다. 잘못된 코드여도 가입 버튼은 막지 않습니다. */
+function keepSignup(){ const f = document.getElementById('suForm'); if (!f) return; su.data = { name: f.name.value, email: f.email.value, phone: f.phone.value }; }
+/* 초대 링크는 가입 조건이 아닙니다. 마감·만료된 링크여도 회원가입 버튼은 막지 않습니다(일반 회원으로 가입). */
 function signupValid(f){
   const ok = f.name.value.trim() && EMAIL_RE.test(f.email.value.trim()) && f.pw.value.length >= 4 &&
              f.phone.value.replace(/\D/g, '').length >= 10;
@@ -2803,33 +2789,35 @@ function doSignup(e){
   const f = e.target;
   const email = f.email.value.trim().toLowerCase();
   const phone = f.phone.value.replace(/\D/g, '');
-  const ref = f.ref.value.trim().toUpperCase();
+  const ref = su.entry.code; /* 초대 링크로 들어온 경우에만 값이 있습니다 */
   const err = m => { document.getElementById('suErr').textContent = m; return false; };
   if (db.users.some(u => u.email === email)) return err('이미 가입된 이메일입니다. 다른 이메일을 입력해 주세요.');
   if (phone && db.users.some(u => u.phone === phone)) return err('이미 가입된 휴대폰 번호입니다. 중복 가입은 할 수 없습니다.');
-  /* 제출 시점에 코드 상태를 다시 확인합니다(그사이 3명이 차서 마감될 수 있음). */
+  /* 회원가입을 누른 시점에 링크 상태를 다시 확인합니다(가입하는 사이 마감·만료·해체·이벤트 종료될 수 있음).
+     데모 도구 '가입 중 상태 변경'으로 고른 상태(su.sim)가 있으면 그 상태로 봅니다. */
   const cs = codeState(ref);
-  const referrer = cs.state === 'valid' ? cs.user : null;
+  const state = ref && su.sim ? su.sim : cs.state;
+  const referrer = state === 'valid' ? cs.user : null;
   const u = createUser({ name: f.name.value.trim(), email, pw: f.pw.value, phone, ref: referrer ? ref : '', marketing: su.terms.mkt });
   db.session = u.id; save();
-  su.result = { referrerId: referrer?.id, refState: cs.state };
+  su.result = { referrerId: referrer?.id, refState: state, refName: cs.user?.name || '', changed: su.entry.state === 'valid' && state !== 'valid' };
   su.step = 3; rerenderSignup();
-  toast(referrer ? `가입되었습니다. ${maskName(referrer.name)} 님의 팀에 합류했습니다.` : '가입되었습니다.');
+  toast(referrer ? `회원가입이 완료되었습니다. ${maskName(referrer.name)} 님 팀에 합류했어요.` : '회원가입이 완료되었습니다.');
   if (referrer?.entered) setTimeout(() => toast(`${maskName(referrer.name)} 님의 팀이 완성되어 자동 응모되었습니다.`), 2200);
   return false;
 }
 
 /* =========================================================
-   Screen 4. My (#/my) - code, progress, friends, auto entry
+   Screen 4. My (#/my) - invite link, progress, friends, auto entry
    ========================================================= */
 function My(){
-  const u = me(); const ph = phase();
-  const code = ph === 'end' && !u.code ? null : ensureCode(u);
+  const u = me();
+  const code = ensureCode(u);
   const list = invitees(u); const cnt = list.length;
   const n = teamCount(u);
-  const closed = cnt >= MAX_INVITES || ph === 'end' || u.dissolved;
-  /* 초대 링크는 회원가입 페이지로 바로 연결되고 코드를 파라미터로 넘깁니다. */
-  const link = code ? inviteLink(code) : '';
+  const closed = cnt >= MAX_INVITES || u.dissolved;
+  /* 초대 링크는 회원가입 페이지로 바로 연결됩니다(링크 안의 ?ref= 값은 화면에 따로 보여 주지 않음). */
+  const link = inviteLink(code);
   const rows = list.map((x, i) => `
     <li class="sng-board-row">
       <span class="cat">${i + 1}</span>
@@ -2844,27 +2832,23 @@ function My(){
       <span class="avatar" aria-hidden="true">${esc(u.name[0])}</span>
       <div style="min-width:0">
         <h1 class="band-name">${esc(u.name)}<small>님</small></h1>
-        <p class="band-status">${code ? `내 초대코드 <b>${code}</b>${closed ? ' · 마감' : ''}` : '초대코드 없음'} · 참여 중인 팀 <b>${teamTotal(u)}/${MAX_TEAMS}</b>${u.referredBy ? ` (${esc(maskName(byCode(u.referredBy)?.name))} 님 팀 ${isDissolved(byCode(u.referredBy)) ? '해체' : '팀원'})` : ''}</p>
+        <p class="band-status">참여 중인 팀 <b>${teamTotal(u)}/${MAX_TEAMS}</b>${u.referredBy ? ` (${esc(maskName(byCode(u.referredBy)?.name))} 님 팀 ${isDissolved(byCode(u.referredBy)) ? '해체' : '팀원'})` : ''}</p>
       </div>
     </div></section>
 
     <div class="wrap"><div class="sec">
       <div class="my-grid">
         <section class="card" aria-labelledby="cdTitle">
-          <div class="card-h"><h2 id="cdTitle">내 초대코드</h2><span class="st-tag">${u.dissolved ? '해체' : closed ? '마감' : `남은 초대 ${MAX_INVITES - cnt}명`}</span></div>
-          <p class="code-big" id="myCode" ${closed ? 'style="color:var(--text-disabled)"' : ''}>${code || '-'}</p>
-          ${ph === 'end'
-            ? `<p class="help">이벤트가 종료되어 초대코드를 더 이상 사용할 수 없습니다.</p>`
-            : u.dissolved
-            ? `<p class="help">팀원이 탈퇴해 팀이 해체되어 이 초대코드는 더 이상 사용할 수 없습니다. 재응모할 수 없습니다.</p>`
+          <div class="card-h"><h2 id="cdTitle">내 초대 링크</h2><span class="st-tag">${u.dissolved ? '해체' : closed ? '마감' : `남은 초대 ${MAX_INVITES - cnt}명`}</span></div>
+          ${u.dissolved
+            ? `<p class="v2-my-msg"><b>초대 링크를 더 이상 쓸 수 없어요</b>팀원이 탈퇴해 팀이 해체되었습니다. 재응모할 수 없습니다.</p>`
             : closed
-            ? `<p class="help">친구 3명이 모두 가입해 초대코드가 마감되었습니다. 이 코드로 접속한 사람에게는 마감 안내가 보이며, 일반 회원 가입만 할 수 있습니다.</p>`
-            : `<button type="button" class="cta-pill" onclick="share('${esc(link)}')">초대 링크 공유하기${ARROW}</button>
+            ? `<p class="v2-my-msg"><b>친구 3명이 모두 가입해 초대 링크가 마감되었어요</b>이 링크로 접속한 사람에게는 마감 안내가 보이며, 일반 회원으로만 가입할 수 있습니다.</p>`
+            : `<p class="v2-my-msg"><b>링크를 보내 친구 ${MAX_INVITES - cnt}명을 더 초대하세요</b>링크를 받은 친구는 회원가입 화면으로 바로 이동합니다. 이 링크로 신규 가입해야 팀원으로 인정됩니다.</p>
+          <button type="button" class="cta-pill" onclick="share('${esc(link)}')">초대 링크 공유하기${ARROW}</button>
           <div class="btn-row">
-            <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" style="flex:1 1 140px" onclick="copy('${esc(link)}','초대 링크를 복사했습니다.')">링크 복사</button>
-            <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" style="flex:1 1 140px" onclick="copy('${code}','초대코드를 복사했습니다.')">코드 복사</button>
-          </div>
-          <p class="link-line">초대 링크(회원가입으로 연결) …/#/signup?ref=${code}</p>`}
+            <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" onclick="copy('${esc(link)}','초대 링크를 복사했습니다.')">링크 복사</button>
+          </div>`}
         </section>
 
         <section class="card ${u.entered ? 'is-active' : ''}" aria-labelledby="pgTitle">
@@ -2875,7 +2859,7 @@ function My(){
           ${teamSlots(u, list, { me: 'owner', ownerLabel: '나' })}
           <p class="v2-my-msg"><b>${TEAM_MSG[n][0]}</b>${TEAM_MSG[n][1]}</p>
           ${u.entered ? `<p class="entered" id="enteredBox"><span class="sng-check-box" aria-hidden="true"></span><span>4명 팀이 완성되어 4인 라운드권에 자동 응모되었습니다.<small>${fmt(u.enteredAt)} · 당첨 시 대표자(나)에게 지급</small></span></p>` : ''}
-          <p class="help">추가 경품: ${code ? '<b>자동 응모 완료</b>' : '초대코드를 만들면 자동 응모'}${u.entered ? ' · 팀 완성 보너스로 당첨 확률 2배' : ''}</p>
+          <p class="help">추가 경품: <b>자동 응모 완료</b>${u.entered ? ' · 팀 완성 보너스로 당첨 확률 2배' : ''}</p>
         </section>
       </div>
       ${joinedTeam(u) ? `<section class="v2-my-joined" aria-label="초대받아 합류한 팀">${joinedTeamCard(u)}</section>` : `<p class="v2-my-two">${TWO_TEAM_COPY}</p>`}
@@ -2909,16 +2893,15 @@ const FAKE = ['김민준', '이서연', '박도윤', '최하은', '정시우', '
 function simulateFriend(){
   const u = me();
   if (!u){ toast('먼저 로그인해 주세요.'); return; }
-  if (phase() === 'end'){ closeModal(); toast('이벤트가 종료되어 친구 가입을 시뮬레이션할 수 없습니다.'); return; }
   if (u.dissolved){ closeModal(); toast('해체된 팀은 빈자리를 채울 수 없습니다.'); return; }
   ensureCode(u);
-  if (invitees(u).length >= MAX_INVITES){ closeModal(); toast('초대코드가 마감되어 더 초대할 수 없습니다.'); return; }
+  if (invitees(u).length >= MAX_INVITES){ closeModal(); toast('초대 링크가 마감되어 더 초대할 수 없습니다.'); return; }
   const wasEntered = u.entered;
   const n = FAKE[db.users.length % FAKE.length];
   createUser({ name: n, email: `friend${Date.now()}${Math.random().toString(36).slice(2, 5)}@demo`, pw: 'demo', phone: '010' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0'), ref: u.code });
   closeModal();
   toast(`${maskName(n)} 님이 초대 링크로 가입해 팀에 합류했습니다.`);
-  if (!wasEntered && u.entered) setTimeout(() => toast('4명 팀이 완성되어 자동 응모되었습니다. 초대코드는 마감됩니다.'), 1800);
+  if (!wasEntered && u.entered) setTimeout(() => toast('4명 팀이 완성되어 자동 응모되었습니다. 초대 링크는 마감됩니다.'), 1800);
   render();
 }
 /* 데모: 합류한 팀의 대표가 탈퇴 → 팀 해체(그 팀의 라운드권 응모 취소, 남은 사람의 추가 경품 응모는 유지) */
@@ -2955,7 +2938,7 @@ function setTeamMode(n){
   save(); closeModal(); render();
   toast(n === 2 ? '2개 팀 상태: 정** 님 팀에 합류 + 내가 만든 팀' : '1개 팀 상태: 내가 만든 팀만');
 }
-/* 데모: 가장 최근에 가입한 친구 1명을 지웁니다. 3명 미만이 되면 응모 완료·코드 마감을 되돌립니다. */
+/* 데모: 가장 최근에 가입한 친구 1명을 지웁니다. 3명 미만이 되면 응모 완료·링크 마감을 되돌립니다. */
 function removeFriend(){
   const u = me();
   if (!u){ toast('먼저 로그인해 주세요.'); return; }
@@ -2969,13 +2952,22 @@ function removeFriend(){
   render();
 }
 function setWinner(v){ db.winnerScope = v; save(); closeModal(); render(); toast(`당첨 대상을 '${WINNER[v]}'(으)로 바꿨습니다.`); }
-function setLoginMode(m){ db.loginMode = m; save(); closeModal(); render(); }
-/* 가입 분기 미리보기: 샘플 초대자 코드로 회원가입 링크를 엽니다. */
+/* 가입 분기 미리보기: 샘플 초대자의 초대 링크로 회원가입 화면을 엽니다. */
 function previewCode(kind){
   ensureSeeds();
   const code = { valid: 'GNTEAM01', closed: 'GNFULL03', expired: 'GN25PAST', invalid: 'GNNOPE00' }[kind];
-  if (kind === 'valid' && codeState(code).state !== 'valid'){ toast('샘플 코드가 이미 마감되었습니다. 초기화 후 다시 시도해 주세요.'); }
+  if (kind === 'valid' && codeState(code).state !== 'valid'){ toast('샘플 링크가 이미 마감되었습니다. 초기화 후 다시 시도해 주세요.'); }
   closeModal(); su = null; go('/signup?ref=' + code);
+}
+/* 가입 중 상태 변경(12.02 리뷰): 가입하는 사이 링크 상태가 바뀐 상황을 흉내 냅니다.
+   실제 데이터는 바꾸지 않고, 이번 가입(su)에서 회원가입을 누를 때 다시 확인한 상태만 바꿉니다. */
+const SIM_STATES = [['valid', '유효(되돌리기)'], ['closed', '마감'], ['expired', '기간 만료'], ['ended', '이벤트 종료'], ['dissolved', '팀 해체']];
+const simReady = () => parse().path === '/signup' && su && su.entry.code && su.step < 3;
+function setSignupSim(v){
+  if (!simReady()){ toast('초대 링크 회원가입 화면(1~2단계)에서 사용할 수 있습니다.'); return; }
+  su.sim = v === 'valid' ? null : v;
+  closeModal();
+  toast(`가입 중 상태 변경: ${SIM_STATES.find(s => s[0] === v)[1]} · 회원가입을 누르면 반영됩니다. (데모)`);
 }
 function resetAll(){ db = structuredClone(DEFAULT); su = null; ensureSeeds(); closeModal(); go('/'); toast('데모 데이터를 초기화했습니다.'); }
 function openTools(){
@@ -2987,9 +2979,10 @@ function openTools(){
     </div>
     <div class="tools-grp">
       <h3>친구 가입 시뮬레이션</h3>
-      <p class="help">${u ? `${esc(maskName(u.name))} 님의 초대코드로 가상 친구 1명을 가입시킵니다. 3명이 모이면 자동 응모되고 코드가 마감됩니다.` : '로그인한 뒤 사용할 수 있습니다.'}</p>
+      <p class="help">${u ? `${esc(maskName(u.name))} 님의 초대 링크로 가상 친구 1명을 가입시킵니다. 3명이 모이면 자동 응모되고 링크가 마감됩니다.` : '로그인한 뒤 사용할 수 있습니다.'}</p>
+      ${u ? '' : '<div class="btn-row" style="margin-bottom:var(--space-3)"><button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" onclick="demoLogin()">데모 계정으로 로그인</button></div>'}
       <div class="btn-row">
-        <button type="button" class="sng-btn sng-btn-primary sng-btn-lg" id="simBtn" ${u && !(u.code && invitees(u).length >= MAX_INVITES) ? '' : 'disabled'} onclick="simulateFriend()">${u && u.code && invitees(u).length >= MAX_INVITES ? '초대코드 마감됨' : '친구 추가'}</button>
+        <button type="button" class="sng-btn sng-btn-primary sng-btn-lg" id="simBtn" ${u && !(u.code && invitees(u).length >= MAX_INVITES) ? '' : 'disabled'} onclick="simulateFriend()">${u && u.code && invitees(u).length >= MAX_INVITES ? '초대 링크 마감됨' : '친구 추가'}</button>
         <button type="button" class="sng-btn sng-btn-secondary sng-btn-lg" id="rmBtn" ${u && invitees(u).length ? '' : 'disabled'} onclick="removeFriend()">마지막 친구 제거</button>
       </div>
       <p class="help">${u ? `현재 팀원 ${invitees(u).length}/${MAX_INVITES}명 · "마지막 친구 제거"는 데모용 되돌리기입니다(실제 정책: 팀원이 탈퇴하면 팀 해체).` : ''}</p>
@@ -3003,25 +2996,25 @@ function openTools(){
       </div>` : '<p class="help">로그인한 뒤 사용할 수 있습니다.</p>'}
     </div>
     <div class="tools-grp">
-      <h3>가입 분기 미리보기</h3><p class="help">샘플 초대 링크로 회원가입 화면을 엽니다. 어떤 코드여도 가입은 계속할 수 있습니다.</p>
+      <h3>가입 분기 미리보기</h3><p class="help">샘플 초대 링크로 회원가입 화면을 엽니다. 어떤 링크여도 가입은 계속할 수 있습니다.</p>
       <div class="sng-chips">
-        <button type="button" class="sng-chip" onclick="previewCode('valid')">유효한 코드</button>
-        <button type="button" class="sng-chip" onclick="previewCode('closed')">마감된 코드</button>
-        <button type="button" class="sng-chip" onclick="previewCode('expired')">만료된 코드</button>
-        <button type="button" class="sng-chip" onclick="previewCode('invalid')">잘못된 코드</button>
+        <button type="button" class="sng-chip" onclick="previewCode('valid')">유효한 링크</button>
+        <button type="button" class="sng-chip" onclick="previewCode('closed')">마감된 링크</button>
+        <button type="button" class="sng-chip" onclick="previewCode('expired')">만료된 링크</button>
+        <button type="button" class="sng-chip" onclick="previewCode('invalid')">잘못된 링크</button>
       </div>
+    </div>
+    <div class="tools-grp" id="simGrp">
+      <h3>가입 중 상태 변경</h3><p class="help">${simReady() ? '회원가입 버튼을 누르기 전에 링크 상태를 바꿔 두면, 가입 완료 화면에서 상태별 안내를 확인할 수 있습니다.' : '초대 링크 회원가입 화면(1~2단계)에서 사용할 수 있습니다. 위의 \'유효한 링크\'로 먼저 들어가세요.'}</p>
+      ${simReady() ? chips(SIM_STATES, su.sim || 'valid', 'setSignupSim') : ''}
     </div>
     <div class="tools-grp">
       <h3>참여 중인 팀 수</h3><p class="help">${u ? '2개 팀: 내가 만든 팀 + 정** 님 팀에 초대받아 합류한 상태로 보여 줍니다. 1개 팀: 내가 만든 팀만 있는 상태입니다.' : '로그인한 뒤 사용할 수 있습니다.'}</p>
       ${u ? chips([[1, '1개 팀'], [2, '2개 팀']], joinedTeam(u) ? 2 : 1, 'setTeamMode') : ''}
     </div>
     <div class="tools-grp">
-      <h3>화면 단계</h3><p class="help">이벤트는 1.18까지 운영됩니다. 대회 중계 상태와 12.22 대회 종료 후, 이벤트 종료 화면을 확인할 수 있습니다.</p>
+      <h3>화면 단계</h3><p class="help">이벤트는 1.18까지 운영됩니다. 대회 중계 상태와 12.22 대회 종료 후 화면을 확인할 수 있습니다. 이벤트가 끝나면 도메인을 닫으므로 종료 화면은 없습니다.</p>
       ${chips(PHASES, phase(), 'setPhase')}
-    </div>
-    <div class="tools-grp">
-      <h3>로그인 방식</h3><p class="help">앱 로그인과 웹 로그인을 검토 중입니다.</p>
-      ${chips([['app', '앱 로그인'], ['web', '웹 로그인'], ['both', '둘 다']], db.loginMode, 'setLoginMode')}
     </div>
     <div class="tools-grp">
       <h3>화면 바로가기</h3>
